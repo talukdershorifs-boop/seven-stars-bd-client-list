@@ -113,7 +113,7 @@ function sum(){const sts=U2.status[lang].split("|"),c={};PLAN.forEach(p=>{const 
 
 const CK="ss_cal_v1",BK="ss_bssaj_v1";
 let B=[];try{B=JSON.parse(localStorage.getItem(BK)||"[]")}catch(e){}
-if(!B.length)B=Array.from({length:6},()=>({}));
+if(!B.length)B=[{name:"Mainichi Japanese Language School"},{name:"Rijik International Co.Ltd"},{name:"Basic Japanese Language School",contact:"Md. Maruf Khan",phone:"+880 1819-443498",addr:"Dhaka",notes:"AJLIB-100"},{name:"JB KOKUSAI GO GAKUIN"},{name:"Dhaka Japanese Language Institute"},{name:"Inochi Global Education Institute",contact:"Md Kanjul Hasan",phone:"+880 1784-889646",addr:"Dhaka",notes:"AJLIB-035"},{name:"JAPAN BANGLADESH FOUNDATION",contact:"Mohammad Hossain",phone:"+880 1944-881111",addr:"Dhaka",notes:"AJLIB-054"},{name:"SAIGAKU JAPANESE ACADEMY"},{},{}];
 const saveB=()=>{try{localStorage.setItem(BK,JSON.stringify(B))}catch(e){}};
 const DAYS=["2027-01-13","2027-01-14","2027-01-15","2027-01-16","2027-01-17","2027-01-18"];
 const byOrd=n=>PLAN.find(p=>p.order===n)?.id||"";
