@@ -205,7 +205,7 @@ const saveCB=()=>{try{localStorage.setItem(CKB,JSON.stringify(CB))}catch(e){}};
 function defCalB(){const a=(t,i)=>({t,s:"bssaj:"+i,n:""});return {"2027-01-13":[],"2027-01-14":[],"2027-01-15":[],"2027-01-16":[a("10:00",3),a("12:00",7),a("15:00",4)],"2027-01-17":[a("13:00",5)],"2027-01-18":[a("10:00",0),a("12:00",1),a("16:00",6)]}}
 const isB=x=>String(x.s||"").startsWith("bssaj:");
 if(!CB){CB={};DAYS.forEach(d=>{CB[d]=(C[d]||[]).filter(isB)});if(DAYS.every(d=>!CB[d].length))CB=defCalB();else{DAYS.forEach(d=>{C[d]=(C[d]||[]).filter(x=>!isB(x))});saveC()}saveCB()}
-const CAL=k=>k==="aj"?C:CB,saveCal=k=>k==="aj"?saveC():saveCB();
+const CAL=k=>k==="aj"?C:k==="bs"?CB:Object.fromEntries(DAYS.map(d=>[d,[...(C[d]||[]),...(CB[d]||[])]])),saveCal=k=>k==="aj"?saveC():saveCB();
 const LOC={ja:"ja-JP",bn:"bn-BD",en:"en-US",zh:"zh-CN"};
 const dl=d=>new Date(d+"T00:00:00").toLocaleDateString(LOC[lang],{month:"long",day:"numeric",weekday:"long"});
 function slotInfo(s){if(!s)return"";let n,a,p;
@@ -228,7 +228,7 @@ function locStr(s){if(!s)return"";if(s.startsWith("bssaj:")){const r=B[+s.slice(
 const ptsOf=(d,K)=>(CAL(K)[d]||[]).filter(x=>x.t&&x.s&&okK(x.s,K)).slice().sort((a,b)=>a.t.localeCompare(b.t)).map(x=>({...slotPt(x.s),t:x.t})).filter(x=>x.c);
 const NICE=[.1,.2,.5,1,2,5,10,20,50];
 function svgDay(d,K){const pts=ptsOf(d,K);if(pts.length<2)return"";
- const sg=segList(K,d),col=DCOL[DAYS.indexOf(d)],W=780,H=400,P=84,fill=K==="aj"?"#1f3864":"#2e7d32",pre=K==="bs"?"B":"";
+ const sg=segList(K,d),col=DCOL[DAYS.indexOf(d)],W=780,H=400,P=84,fillOf=p=>p.k==="bs"?"#2e7d32":"#1f3864",pre=K==="bs"?"B":"";
  const kx=Math.cos(rad(pts.reduce((a,p)=>a+p.c[0],0)/pts.length)),raw=pts.map(p=>[p.c[1]*kx,-p.c[0]]);
  const mnx=Math.min(...raw.map(r=>r[0])),mxx=Math.max(...raw.map(r=>r[0])),mny=Math.min(...raw.map(r=>r[1])),mxy=Math.max(...raw.map(r=>r[1]));
  const sc=Math.min((W-2*P)/Math.max(mxx-mnx,1e-6),(H-2*P)/Math.max(mxy-mny,1e-6)),ox=(W-(mxx-mnx)*sc)/2,oy=(H-(mxy-mny)*sc)/2;
@@ -248,7 +248,7 @@ function svgDay(d,K){const pts=ptsOf(d,K);if(pts.length<2)return"";
   placed.push([cx,cy,w]);labs+=lab(cx,cy,txt,col)});
  s+=arrs+labs;
  pts.forEach((p,i)=>{const [x,y]=XY(p.c),tx=Math.min(Math.max(x,130),W-130),dy=i%2?36:-24,nm=p.name.length>30?p.name.slice(0,29)+"…":p.name;
-  s+=`<circle cx="${x}" cy="${y}" r="15" fill="${fill}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+4.5}" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">${pre}${i+1}</text><text x="${tx}" y="${y+dy}" font-size="13" font-weight="700" text-anchor="middle" fill="#111" stroke="#f4f8fb" stroke-width="4" paint-order="stroke">${esc(nm)}<tspan font-weight="400" fill="#444"> ${esc(p.t)}</tspan></text>`});
+  s+=`<circle cx="${x}" cy="${y}" r="15" fill="${fillOf(p)}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+4.5}" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">${pre}${i+1}</text><text x="${tx}" y="${y+dy}" font-size="13" font-weight="700" text-anchor="middle" fill="#111" stroke="#f4f8fb" stroke-width="4" paint-order="stroke">${esc(nm)}<tspan font-weight="400" fill="#444"> ${esc(p.t)}</tspan></text>`});
  let nk=NICE[0];NICE.forEach(n=>{if(n/kmpx<=150)nk=n});const bl=nk/kmpx;
  s+=`<path d="M20 ${H-16} h${bl} M20 ${H-22} v12 M${20+bl} ${H-22} v12" stroke="#111" stroke-width="2.5" fill="none"/><text x="${20+bl/2}" y="${H-26}" font-size="12.5" font-weight="700" text-anchor="middle">${nk} ${esc(U3.km[lang])}</text></svg>`;return s}
 function renderOv(){const F=fbar($("fb-ov"),"ov",{search:1,groups:[["as",[["*",U3.allassoc[lang]],["aj","AJLIB"],["bs","BSSAJ"]]],stG(),dayG()]},renderOv),P=$("bd-ov"),c=U3.ovc[lang].split("|");
@@ -263,8 +263,10 @@ function renderOv(){const F=fbar($("fb-ov"),"ov",{search:1,groups:[["as",[["*",U
    if((F.as!=="*"&&F.as!==x.K)||(F.st==="ok"&&!x.ok)||(F.st==="pend"&&x.ok)||!hit(F.q,[nm(x.K,x.s),slotInfo(x.s).replace(/<[^>]+>/g," ")]))return"";shown++;
    return `<tr class="${x.ok?"st-booked":""}"><td class="c"><b>${esc(x.t)}</b></td><td class="c"><b class="bd ${x.K}">${x.K==="aj"?"AJLIB":"BSSAJ"}</b></td><td><b>${esc(nm(x.K,x.s)||"")}</b></td><td class="note">${slotInfo(x.s).replace(/^<b[^>]*>.*?<\/b> /,"")}</td><td class="note">${dc}</td><td class="c">${x.ok?'<b style="color:#2e7d32">✓ '+esc(U3.done[lang])+'</b>':esc(U3.pend[lang])}<div class="noprint"><button class="btn" data-k="${x.K}" data-d="${d}" data-i="${x.i}">${esc(x.ok?U3.editb[lang]:U3.confirm[lang])}</button></div></td></tr>`}).join("");
   if(!shown)return F.day===d?`<div class="day"><h3>${esc(dl(d))}</h3><p class="note">${esc(U3.ovempty[lang])}</p></div>`:"";
-  return `<div class="day"><h3>${esc(dl(d))} <span class="note">· ${shown}${tot?" · "+tot.toFixed(1)+" "+esc(U3.km[lang]):""}</span></h3><table class="sched"><thead><tr>${c.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table></div>`}).join("");
+  return `<div class="day"><h3>${esc(dl(d))} <span class="note">· ${shown}${tot?" · "+tot.toFixed(1)+" "+esc(U3.km[lang]):""}</span></h3><table class="sched"><thead><tr>${c.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table>${mapBlock(d,F.as)}</div>`}).join("");
  P.innerHTML=`<p class="sum"><span><b>${esc(U3.ovsum[lang])}:</b> ${okc} / ${all}</span></p>`+h;
+ P.querySelectorAll("[data-lm]").forEach(el=>el.onclick=()=>{const K=F.as,id=`lm-${K}-${el.dataset.lm}`;if(OPENLM.has(id)){OPENLM.delete(id);$(id).style.display="none"}else{OPENLM.add(id);openLM(K,el.dataset.lm)}});
+ OPENLM.forEach(id=>{const m=id.match(/^lm-(aj|bs|\*)-(.+)$/);if(m&&m[1]===F.as&&$(id))openLM(F.as,m[2])});
  P.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>{const cal=CAL(el.dataset.k),x=cal[el.dataset.d][+el.dataset.i];x.ok=!x.ok;saveCal(el.dataset.k);renderOv()})}
 const wdn=d=>new Date(d+"T00:00:00").getDay()===5;
 const FS={};
@@ -282,7 +284,7 @@ function openLM(K,d){const id=`lm-${K}-${d}`,el=$(id);if(!el)return;el.style.dis
  const m=L.map(el).setView([23.775,90.39],12);LM[id]=m;let err=0;
  const tl=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);tl.on("tileerror",()=>{if(++err===4)el.insertAdjacentHTML("afterend",`<p class="note">${esc(U2.mapfail[lang])}</p>`)});
  const pts=ptsOf(d,K),col=DCOL[DAYS.indexOf(d)],pre=K==="bs"?"B":"";
- pts.forEach((p,i)=>L.marker(p.c,{icon:L.divIcon({className:"",html:`<div class="pin ${K==="bs"?"bs":""}">${pre}${i+1}</div><span class="plab">${esc(p.name)}</span>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(m));
+ pts.forEach((p,i)=>L.marker(p.c,{icon:L.divIcon({className:"",html:`<div class="pin ${p.k==="bs"?"bs":""}">${pre}${i+1}</div><span class="plab">${esc(p.name)}</span>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(m));
  segList(K,d).forEach(s=>{L.polyline([s.a.c,s.b.c],{color:col,weight:5,opacity:s.ret?.6:.95,dashArray:"1 11",lineCap:"round"}).addTo(m);
   const f=s.ret?.5:.42,at=[s.a.c[0]+(s.b.c[0]-s.a.c[0])*f,s.a.c[1]+(s.b.c[1]-s.a.c[1])*f];
   L.marker(at,{interactive:false,icon:L.divIcon({className:"",html:`<div style="background:#fff;border:2px solid ${col};color:${col};border-radius:10px;padding:1px 7px;font-size:12px;font-weight:700;white-space:nowrap;width:max-content;transform:translate(-50%,-50%)">${esc((s.ret?"↩ ":"")+s.km.toFixed(1)+" "+U3.km[lang])}</div>`,iconSize:[0,0]})}).addTo(m)});
@@ -292,7 +294,8 @@ function mapBlock(d,K){const pts=ptsOf(d,K),sel=(CAL(K)[d]||[]).filter(x=>x.t&&x
  if(pts.length<2)return h+`<p class="note noprint">${esc(K==="aj"?U3.needpts[lang]:U3.needptsb[lang])}</p>`;
  const ll=p=>p.c[0]+","+p.c[1],route=pts.slice(1).map(ll);if(LOOP&&pts.length>=3)route.push(ll(pts[0]));const way=route.slice(0,-1).join("|");
  const gl=`https://www.google.com/maps/dir/?api=1&origin=${ll(pts[0])}&destination=${route[route.length-1]}${way?"&waypoints="+encodeURIComponent(way):""}&travelmode=driving&hl=${HL[lang]}`;
- return h+svgDay(d,K)+`<div class="noprint"><button class="btn" data-lm="${d}">${esc(U3.lm[lang])}</button> <a target="_blank" rel="noopener" href="${gl}">↗ ${esc(U2.gmaps[lang])}</a> <span class="note">${esc(U3.svgcap[lang])}</span><div class="lmapday" id="lm-${K}-${d}" style="display:none;height:380px;border:1px solid #666;border-radius:8px;margin:6px 0"></div></div>`}
+ const src=`https://maps.google.com/maps?saddr=${ll(pts[0])}&daddr=${route.join("+to:")}&hl=${HL[lang]}&output=embed`;
+ return h+svgDay(d,K)+`<div class="noprint"><iframe class="gmapday" src="${src}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><button class="btn" data-lm="${d}">${esc(U3.lm[lang])}</button> <a target="_blank" rel="noopener" href="${gl}">↗ ${esc(U2.gmaps[lang])}</a> <span class="note">${esc(U3.svgcap[lang])}</span><div class="lmapday" id="lm-${K}-${d}" style="display:none;height:380px;border:1px solid #666;border-radius:8px;margin:6px 0"></div></div>`}
 function renderCal(K){const F=fbar($(K==="aj"?"fb-cal":"fb-bcal"),"cal"+K,{search:1,groups:[stG(),dayG()]},()=>renderCal(K)),P=$(K==="aj"?"bd-cal":"bd-bcal"),th=U3.th[lang].split("|"),O=K==="aj"?"bs":"aj";
  const clash=(d,t)=>(CAL(O)[d]||[]).some(x=>x.t&&x.s&&Math.abs(tmin(x.t)-tmin(t))<90);
  let h=`<h3 style="margin:4px 0"><b class="bd ${K}">${K==="aj"?"AJLIB":"BSSAJ"}</b> ${esc(U2.tabs[lang].split("|")[K==="aj"?2:6].replace(/^[A-Z]+[:：]\s*/,""))}</h3><p class="note">${esc(K==="aj"?U3.ajhelp[lang]:U3.bshelp[lang])}</p><div class="noprint" style="margin:6px 0"><button class="btn" data-rs="1">${esc(U3.reset[lang])}</button></div>`;
@@ -308,7 +311,7 @@ function renderCal(K){const F=fbar($(K==="aj"?"fb-cal":"fb-bcal"),"cal"+K,{searc
  P.querySelectorAll("[data-add]").forEach(el=>el.onclick=()=>{(cl()[el.dataset.add]=cl()[el.dataset.add]||[]).push({t:"",s:"",n:""});sv();renderCal(K)});
  P.querySelector("[data-rs]").onclick=()=>{if(K==="aj")C=defCal();else CB=defCalB();sv();renderCal(K)};
  P.querySelectorAll("[data-lm]").forEach(el=>el.onclick=()=>{const id=`lm-${K}-${el.dataset.lm}`;if(OPENLM.has(id)){OPENLM.delete(id);$(id).style.display="none"}else{OPENLM.add(id);openLM(K,el.dataset.lm)}});
- OPENLM.forEach(id=>{const m=id.match(/^lm-(aj|bs)-(.+)$/);if(m&&m[1]===K)openLM(K,m[2])})}
+ OPENLM.forEach(id=>{const m=id.match(/^lm-(aj|bs|\*)-(.+)$/);if(m&&m[1]===K)openLM(K,m[2])})}
 function renderBssaj(){
  $("bfh").textContent=U3.fair[lang];$("bfl").textContent=U3.fairline[lang];$("bfn").textContent=U3.fairnote[lang];$("bsem").textContent=U3.seminar[lang];$("bhelp").textContent=U3.bhelp2[lang];
  $("bmapnote").textContent=U3.bmapnote[lang];
