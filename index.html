@@ -269,11 +269,12 @@ function renderOv(){const F=fbar($("fb-ov"),"ov",{search:1,groups:[["as",[["*",U
    if(pt&&prev){const km=hav(prev.c,pt.c),min=Math.round(km*1.4/12*60/5)*5,tight=tmin(x.t)-tmin(prev.t)-60<min;tot+=km;dc=`<b>${km.toFixed(1)}</b> ${esc(U3.km[lang])} · ≈ ${min} ${esc(U3.mn[lang])}<br><span style="color:${tight?"#c62828":"#2e7d32"};font-weight:700">${esc(tight?U3.tight[lang]:U3.ok[lang])}</span>`}
    if(pt)prev={c:pt.c,t:x.t};
    if((F.as!=="*"&&F.as!==x.K)||(F.st==="ok"&&!x.ok)||(F.st==="pend"&&x.ok)||!hit(F.q,[nm(x.K,x.s),slotInfo(x.s).replace(/<[^>]+>/g," ")]))return"";shown++;
-   return `<tr class="${x.ok?"st-booked":""}"><td class="c"><b>${esc(x.t)}</b></td><td class="c"><b class="bd ${x.K}">${x.K==="aj"?"AJLIB":"BSSAJ"}</b></td><td><b>${esc(nm(x.K,x.s)||"")}</b></td><td>${esc(ctc(x))}</td><td class="note">${slotInfo(x.s).replace(/^<b[^>]*>.*?<\/b> /,"")}</td><td class="note">${dc}</td><td><input data-nk="${x.K}" data-nd="${d}" data-ni="${x.i}" value="${esc(x.n||"")}"></td><td class="c">${x.ok?'<b style="color:#2e7d32">✓ '+esc(U3.done[lang])+'</b>':esc(U3.pend[lang])}<div class="note">${esc(cst(x))}</div><div class="noprint"><button class="btn" data-k="${x.K}" data-d="${d}" data-i="${x.i}">${esc(x.ok?U3.editb[lang]:U3.confirm[lang])}</button></div></td></tr>`}).join("");
+   return `<tr class="${x.ok?"st-booked":""}"><td class="c"><b>${esc(x.t)}</b></td><td class="c"><b class="bd ${x.K}">${x.K==="aj"?"AJLIB":"BSSAJ"}</b></td><td><b>${esc(nm(x.K,x.s)||"")}</b></td><td>${esc(ctc(x))}</td><td class="note">${slotInfo(x.s).replace(/^<b[^>]*>.*?<\/b> /,"")}</td><td class="note">${dc}</td><td><input data-nk="${x.K}" data-nd="${d}" data-ni="${x.i}" value="${esc(x.n||"")}"></td><td class="c">${x.ok?'<b style="color:#2e7d32">✓ '+esc(U3.done[lang])+'</b>':esc(U3.pend[lang])}<div class="note">${esc(cst(x))}</div><div class="noprint"><button class="btn" data-k="${x.K}" data-d="${d}" data-i="${x.i}">${esc(x.ok?U3.editb[lang]:U3.confirm[lang])}</button> <button class="btn" data-orm="1" data-ok2="${x.K}" data-d="${d}" data-i="${x.i}">✕ ${esc(U3.rm[lang])}</button></div></td></tr>`}).join("");
   if(!shown)return F.day===d?`<div class="day"><h3>${esc(dl(d))}</h3><p class="note">${esc(U3.ovempty[lang])}</p></div>`:"";
   return `<div class="day"><h3>${esc(dl(d))} <span class="note">· ${shown}${tot?" · "+tot.toFixed(1)+" "+esc(U3.km[lang]):""}</span></h3><table class="sched"><thead><tr>${c.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table>${mapBlock(d,F.as)}</div>`}).join("");
  P.innerHTML=`<p class="sum"><span><b>${esc(U3.ovsum[lang])}:</b> ${okc} / ${all}</span></p>`+h;
 openAll(P);
+ P.querySelectorAll("[data-orm]").forEach(el=>el.onclick=()=>{removeSlot(el.dataset.ok2,el.dataset.d,+el.dataset.i);renderOv()});
  P.querySelectorAll("[data-nk]").forEach(el=>el.onchange=()=>{CAL(el.dataset.nk)[el.dataset.nd][+el.dataset.ni].n=el.value;saveCal(el.dataset.nk)});
  P.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>{const x=CAL(el.dataset.k)[el.dataset.d][+el.dataset.i];setOk(el.dataset.k,el.dataset.d,+el.dataset.i,!x.ok);renderOv()})}
 const wdn=d=>new Date(d+"T00:00:00").getDay()===5;
@@ -296,9 +297,14 @@ function renderHelp(){const st=U3.helpsteps[lang].split("|"),P=$("p-help");
  P.innerHTML=`<h2 style="margin:6px 0">${esc(U3.helph[lang])}</h2>`+st.map((s,i)=>`<div class="step"><b class="n">${i+1}</b><div>${esc(s)}</div></div>`).join("")+`<p class="note" style="font-size:14px">${esc(U3.helplegend[lang])}</p><div class="noprint" style="margin-top:10px">${[["ov",U3.go1],["brief",U3.go2],["sched",U3.go3],["bssaj",U3.go4]].map(([k,s])=>`<button class="chip helpb" data-go="${k}">▶ ${esc(s[lang])}</button>`).join("")}</div>`;
  P.querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>setTab(el.dataset.go))}
 const calHas=(K,id)=>DAYS.some(d=>(CAL(K)[d]||[]).some(x=>x.s===id&&x.ok));
-function schCtl(K,id,s){if(s.status==="booked"&&inD(s.date)&&s.time&&calHas(K,id))return `<div style="color:#2e7d32;font-weight:700;margin-top:4px">✓ ${esc(U3.inSched[lang])}</div>`;
+const recOf=(K,id)=>K==="aj"?(S[id]=S[id]||{}):B[+id.slice(6)];
+function findSlot(K,id){let f=null;DAYS.forEach(d=>(CAL(K)[d]||[]).forEach((x,i)=>{if(x.s===id)f={d,i,x}}));return f}
+function removeSlot(K,d,i){const x=CAL(K)[d][i];CAL(K)[d].splice(i,1);saveCal(K);if(x.s){const r=recOf(K,x.s);if(r&&r.status==="booked"){r.status="called";delete r.date;delete r.time;K==="aj"?save():saveB()}}}
+function schCtl(K,id,s){if(s.status==="booked"&&inD(s.date)&&s.time&&calHas(K,id))return `<div style="color:#2e7d32;font-weight:700;margin-top:4px">✓ ${esc(U3.inSched[lang])}</div><div class="noprint" style="display:flex;gap:4px;margin-top:4px"><button class="btn" data-ed2="${esc(id)}" data-kk="${K}" style="flex:1">✎ ${esc(U3.editb[lang])}</button><button class="btn" data-rm2="${esc(id)}" data-kk="${K}" style="flex:1">✕ ${esc(U3.rm[lang])}</button></div>`;
  return `<div class="noprint"><button class="btn" data-conf="${esc(id)}" data-kk="${K}" style="margin-top:4px;width:100%">${esc(U3.toSched[lang])}</button><div class="note" style="color:#c62828" data-cm="${esc(id)}"></div></div>`}
-function wireConf(root,K,getRec,again){root.querySelectorAll("[data-conf]").forEach(el=>el.onclick=()=>{const r=getRec(el.dataset.conf);
+function wireConf(root,K,getRec,again){
+ root.querySelectorAll("[data-ed2]").forEach(el=>el.onclick=()=>{const f=findSlot(K,el.dataset.ed2);if(f)setOk(K,f.d,f.i,false);else{const r=getRec(el.dataset.ed2);r.status="called";K==="aj"?save():saveB()}again()});
+ root.querySelectorAll("[data-rm2]").forEach(el=>el.onclick=()=>{const f=findSlot(K,el.dataset.rm2);if(f)removeSlot(K,f.d,f.i);else{const r=getRec(el.dataset.rm2);r.status="called";delete r.date;delete r.time;K==="aj"?save():saveB()}again()});root.querySelectorAll("[data-conf]").forEach(el=>el.onclick=()=>{const r=getRec(el.dataset.conf);
  if(!inD(r.date)||!r.time){const m=root.querySelector(`[data-cm="${el.dataset.conf}"]`);if(m)m.textContent=U3.needdt[lang];return}
  r.status="booked";if(K==="aj")save();else saveB();syncCalls();again()})}
 const FS={};
@@ -370,7 +376,7 @@ function renderCal(K){const F=fbar($(K==="aj"?"fb-cal":"fb-bcal"),"cal"+K,{searc
  P.querySelectorAll("[data-f]").forEach(el=>el.onchange=()=>{cl()[el.dataset.d][+el.dataset.i][el.dataset.f]=el.value;sv();renderCal(K)});
  P.querySelectorAll("[data-ok]").forEach(el=>el.onclick=()=>{setOk(K,el.dataset.d,+el.dataset.i,true);renderCal(K)});
  P.querySelectorAll("[data-ed]").forEach(el=>el.onclick=()=>{setOk(K,el.dataset.d,+el.dataset.i,false);renderCal(K)});
- P.querySelectorAll("[data-del]").forEach(el=>el.onclick=()=>{cl()[el.dataset.d].splice(+el.dataset.i,1);sv();renderCal(K)});
+ P.querySelectorAll("[data-del]").forEach(el=>el.onclick=()=>{removeSlot(K,el.dataset.d,+el.dataset.i);renderCal(K)});
  P.querySelectorAll("[data-add]").forEach(el=>el.onclick=()=>{(cl()[el.dataset.add]=cl()[el.dataset.add]||[]).push({t:"",s:"",n:""});sv();renderCal(K)});
  P.querySelector("[data-rs]").onclick=()=>{if(K==="aj")C=defCal();else CB=defCalB();sv();renderCal(K)};
  openAll(P)}
