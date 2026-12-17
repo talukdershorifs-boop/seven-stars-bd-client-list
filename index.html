@@ -34,7 +34,21 @@ a{color:#0b5cad}
 .st-booked{background:#d9f2d9}.st-visited{background:#c6e0f5}.st-called{background:#fff2cc}.st-follow{background:#fde0c8}.st-no{background:#e5e5e5}
 .bd{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;color:#fff}.bd.aj{background:#1f3864}.bd.bs{background:#2e7d32}#daychB,#bmmode,#bgmap,#bgmsg,#bgmlink,#bmap,#bsegs,#bmapnote{display:none!important}.svgmap{width:100%;height:auto;display:block;margin:6px 0;border-radius:10px}.day{margin:12px 0}.gmapday{width:100%;height:380px;border:1px solid #666;border-radius:8px;margin-top:6px}.day h3{margin:0 0 6px;font-size:15px;background:#dbe4f3;padding:6px 10px;border-radius:6px}.day.off h3{background:#eee}.day{break-inside:avoid}.tm{width:92px}
 .lmapday{isolation:isolate;position:relative;z-index:0}
-@media print{.bar,.tabs,header p,.noprint,.leaflet-control-container{display:none!important}body{background:#fff}header{padding:4px 8px}td,th{font-size:9px;padding:3px}.pane{padding:4px 0}.pane:not(.on){display:none!important}.svgmap{max-height:250px}.lmapday{height:270px!important}#map,#bmap{height:300px}.sched input,.sched select,.sched textarea{border:none;padding:0;appearance:none;-webkit-appearance:none}.card{font-size:11px}}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar,.tabs,.noprint,.leaflet-control-container,header p{display:none!important}
+html,body{background:#fff!important}body{font-size:11px;line-height:1.35}
+header{padding:8px 12px;border-radius:0;margin:0 0 6px;border-bottom:3px solid #c9a227}h1{font-size:16px;margin:0}
+.pane{padding:2px 0 0}.pane:not(.on){display:none!important}
+table{font-size:10.5px;width:100%;page-break-inside:auto;border:1px solid #333}thead{display:table-header-group}tr{page-break-inside:avoid;break-inside:avoid}
+th,td{font-size:10.5px;padding:4px 6px;border:.6px solid #444}th{font-weight:700}
+h2,h3,h4{break-after:avoid;page-break-after:avoid}.zone h3{font-size:12.5px;padding:5px 9px;background:#dbe4f3!important}
+.card{font-size:11px;padding:8px 10px;margin:6px 0;border:.8px solid #555;border-radius:6px;box-shadow:none;break-inside:avoid;page-break-inside:avoid}.card h4{font-size:13px}.card dl{font-size:11px}
+.why{font-size:11px}.note{font-size:10px}a{color:#0b5cad;text-decoration:none}
+.svgmap{max-height:250px}.lmapday{height:270px!important}#map,#bmap{height:300px}
+.sched input,.sched select,.sched textarea{border:none;padding:0;appearance:none;-webkit-appearance:none;background:none;font-size:10.5px}.sched textarea{height:auto}
+.badge{-webkit-print-color-adjust:exact}
+}
 </style></head><body>
 <header><h1 id="h1"></h1><p id="sub"></p></header>
 <div class="bar noprint"><select id="lang"><option value="ja">日本語</option><option value="bn">বাংলা</option><option value="en">English</option><option value="zh">中文</option></select><span id="pgtools" class="noprint"></span></div>
