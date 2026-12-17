@@ -316,9 +316,11 @@ function svgDay(d,K){const pts=ptsOf(d,K);if(pts.length<2)return"";
  s+=`<path d="M20 ${H-16} h${bl} M20 ${H-22} v12 M${20+bl} ${H-22} v12" stroke="#111" stroke-width="2.5" fill="none"/><text x="${20+bl/2}" y="${H-26}" font-size="12.5" font-weight="700" text-anchor="middle">${nk} ${esc(U3.km[lang])}</text></svg>`;return s}
 const ctc=x=>x.K==="aj"?((D.find(q=>q.id===x.s)||{}).contact||""):((B[+x.s.slice(6)]||{}).contact||"");
 const cst=x=>{const k=x.K==="aj"?(S[x.s]||{}).status:(B[+x.s.slice(6)]||{}).status,i=U2.stkeys.indexOf(k||"none");return U2.status[lang].split("|")[i<0?0:i]};
+function hotelList(){return[...HOT0.filter(h=>!(HS.hid||[]).includes(h.id)),...HS.cus]}
+function curHotel(){const L=hotelList();return L.find(h=>h.id===HS.show)||L.slice().sort((a,b)=>hotelStats(a).tot-hotelStats(b).tot)[0]}
 function renderOv(){const F=fbar($("fb-ov"),"ov",{search:1,groups:[["as",[["*",U3.allassoc[lang]],["aj","AJLIB"],["bs","BSSAJ"]]],stG(),dayG()]},renderOv),P=$("bd-ov"),c=U3.ovc[lang].split("|").filter((x,i)=>i!==5);
  const nm=(K,s)=>K==="aj"?(PLAN.find(q=>q.id===s)||{}).name:(B[+s.slice(6)]||{}).name;
- let all=0,okc=0,h=`<h3 style="margin:4px 0">${esc(U3.ovh[lang])}</h3><p class="note">${esc(U3.ovhelp[lang])}</p>`;
+ const HT=curHotel();let all=0,okc=0,h=`<div class="noprint" style="margin:4px 0">🏨 <select id="ovh" style="padding:6px;border:1px solid #999;border-radius:6px">${hotelList().map(x=>`<option value="${esc(x.id)}"${HT&&x.id===HT.id?" selected":""}>${esc(x.name)}${x.area?" · "+esc(x.area):""}</option>`).join("")}</select></div><h3 style="margin:4px 0">${esc(U3.ovh[lang])}</h3><p class="note">${esc(U3.ovhelp[lang])}</p>`;
  h+=DAYS.map(d=>{if(F.day!=="*"&&F.day!==d)return"";const it=[["aj",C],["bs",CB]].flatMap(([K,cal])=>(cal[d]||[]).map((x,i)=>({...x,K,i}))).filter(x=>x.t&&x.s).sort((a,b)=>a.t.localeCompare(b.t));
   if(!it.length)return`<div class="day"><h3>${esc(dl(d))}</h3><p class="note">${esc(wdn(d)?U3.friday[lang]:U3.ovempty[lang])}</p></div>`;
   let prev=null,tot=0,shown=0;
@@ -328,8 +330,9 @@ function renderOv(){const F=fbar($("fb-ov"),"ov",{search:1,groups:[["as",[["*",U
    if((F.as!=="*"&&F.as!==x.K)||(F.st==="ok"&&!x.ok)||(F.st==="pend"&&x.ok)||!hit(F.q,[nm(x.K,x.s),slotInfo(x.s).replace(/<[^>]+>/g," ")]))return"";shown++;
    return `<tr class="${x.ok?"st-booked":""}"><td class="c"><b>${esc(x.t)}</b></td><td class="c"><b class="bd ${x.K}">${x.K==="aj"?"AJLIB":"BSSAJ"}</b></td><td><b>${esc(nm(x.K,x.s)||"")}</b></td><td>${esc(ctc(x))}</td><td class="note">${slotInfo(x.s).replace(/^<b[^>]*>.*?<\/b> /,"")}</td><td><input data-nk="${x.K}" data-nd="${d}" data-ni="${x.i}" value="${esc(x.n||"")}"></td><td class="c">${x.ok?'<b style="color:#2e7d32">✓ '+esc(U3.done[lang])+'</b>':esc(U3.pend[lang])}<div class="note">${esc(cst(x))}</div><div class="noprint"><button class="btn" data-k="${x.K}" data-d="${d}" data-i="${x.i}">${esc(x.ok?U3.editb[lang]:U3.confirm[lang])}</button> <button class="btn" data-orm="1" data-ok2="${x.K}" data-d="${d}" data-i="${x.i}">✕ ${esc(U3.rm[lang])}</button></div></td></tr>`}).join("");
   if(!shown)return F.day===d?`<div class="day"><h3>${esc(dl(d))}</h3><p class="note">${esc(U3.ovempty[lang])}</p></div>`:"";
-  return `<div class="day"><h3>${esc(dl(d))} <span class="note">· ${shown}</span></h3><table class="sched"><thead><tr>${c.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table>${mapLink(d,F.as)}</div>`}).join("");
+  return `<div class="day"><h3>${esc(dl(d))} <span class="note">· ${shown}${(()=>{const Pp=ptsOf(d,"*");if(!HT||!Pp.length)return"";const a=roadK(HT.c,Pp[0].c),z=roadK(Pp[Pp.length-1].c,HT.c);return` · 🏨 ${esc(HT.name.replace(/ (Hotel|Dhaka).*$/,""))}: → ${a.toFixed(1)} ${esc(U3.km[lang])} (≈${tmM(a)} ${esc(U3.mn[lang])}) · ← ${z.toFixed(1)} ${esc(U3.km[lang])}`})()}</span></h3><table class="sched"><thead><tr>${c.map(x=>"<th>"+esc(x)+"</th>").join("")}</tr></thead><tbody>${rows}</tbody></table>${mapLink(d,F.as)}</div>`}).join("");
  P.innerHTML=`<p class="sum"><span><b>${esc(U3.ovsum[lang])}:</b> ${okc} / ${all}</span></p>`+h;
+if($("ovh"))$("ovh").onchange=()=>{HS.show=$("ovh").value;saveH();renderOv()};
 openAll(P);
  P.querySelectorAll("[data-orm]").forEach(el=>el.onclick=()=>{removeSlot(el.dataset.ok2,el.dataset.d,+el.dataset.i);renderOv()});
  P.querySelectorAll("[data-nk]").forEach(el=>el.onchange=()=>{CAL(el.dataset.nk)[el.dataset.nd][+el.dataset.ni].n=el.value;saveCal(el.dataset.nk)});
