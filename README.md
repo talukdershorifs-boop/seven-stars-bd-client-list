@@ -1,11 +1,7 @@
-# Seven Stars — Bangladesh Japanese Language School Client List
+# Seven Stars — Bangladesh Japanese Language School Planner
 
-120 rows: 116 AJLIB member schools (priority-ranked) + 4 notable agencies outside AJLIB.
+Single-page app (no build step), 4 languages: 日本語 / বাংলা / English / 中文.
 
-- `index.html` — self-contained page, 4 languages (বাংলা / English / 日本語 / 中文), search, tier filter, B4 print, CSV export
-- `clients.json` — data for the management system (fields: rank, tier, id, name, address, contact, phone, email, note{bn,en,ja,zh}, site)
-- `clients.csv` — same data, spreadsheet-friendly (UTF-8 with BOM)
+Tabs: all schools (116 AJLIB members + 4 others) · visit plan (zoomable map by area) · school details (why visit, questions to ask) · call & visit schedule (saved in the browser, JSON backup, B4 print).
 
-Tiers: S = top priority (Seven Stars' judgement + public evidence), A = AJLIB Executive members, B = General members with contact info, C = incomplete info, O = outside AJLIB (own claims).
-
-Source: AJLIB member directory (ajlibbd.com), 15 Dec 2026, plus public school websites and news. Items marked "claim" are unverified. No independent per-school student-sent ranking exists.
+Data for the future management system: `clients.json`, `clients.csv`.
