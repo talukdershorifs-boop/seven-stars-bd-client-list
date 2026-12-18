@@ -13,7 +13,8 @@
    "en": "Top priority per Seven Stars' own market judgement. Public signals: offices in Dhaka and Cumilla; Google rating 4.8 (231 reviews); claims 270+ program partners and 1000+ learners; shows Tokyo International University as a partner. (Own claims, unverified)",
    "ja": "Seven Starsの市場判断で最優先。公開情報：ダッカとコミラに事務所、Google評価4.8（231件）。自己申告で提携先270以上・受講者1000人以上、東京国際大学を提携先として掲載。（自己申告・未検証）",
    "zh": "按 Seven Stars 自身的市场判断列为最优先。公开信息：达卡和库米拉设有办公室；Google 评分 4.8（231 条评价）；自称合作项目 270+、学员 1000+，并展示东京国际大学为合作方。（自称，未核实）"
-  }
+  },
+  "site": "https://www.meijieducation.com"
  },
  {
   "rank": 2,
@@ -29,7 +30,8 @@
    "en": "Institute of AJLIB President Md. Wakil Ahmed; host of AJLIB seminars. Website claims founded 2000 and '1,000+ Students Assisted' (not Japan-specific).",
    "ja": "AJLIB会長 Md. Wakil Ahmed氏の機関で、AJLIBセミナーを主催。サイトでは2000年設立、「1,000+ Students Assisted」と自己申告（日本向けの内訳なし）。",
    "zh": "AJLIB 会长 Md. Wakil Ahmed 的机构，主办 AJLIB 研讨会。网站自称 2000 年成立、'1,000+ Students Assisted'（未单列赴日人数）。"
-  }
+  },
+  "site": "https://www.toplinkeducation.com"
  },
  {
   "rank": 3,
@@ -45,7 +47,8 @@
    "en": "Joint venture of Daffodil Group and Japan's Bangla Business Partners, established September 2013. Own blog says 80 students went to Japan in one session (old, self-reported).",
    "ja": "Daffodil GroupとBangla Business Partners（日本）の合弁、2013年9月設立。自社ブログでは1期で80人が日本へ渡航（古い自己申告）。",
    "zh": "Daffodil Group 与日本 Bangla Business Partners 的合资企业，2013 年 9 月成立。自家博客称一期有 80 人赴日（较早的自述数据）。"
-  }
+  },
+  "site": "https://djit.ac"
  },
  {
   "rank": 4,
@@ -123,7 +126,8 @@
   "address": "House 12, Road 31, Sector 7, Uttara, Dhaka",
   "contact": "Rtn Md Sirajul Islam",
   "phone": "+880 1777-294495",
-  "email": "modernecbd@gmail.com"
+  "email": "modernecbd@gmail.com",
+  "site": "https://www.modernecbd.com"
  },
  {
   "rank": 9,
@@ -133,7 +137,8 @@
   "address": "House 160, Lake Circus, Kalabagan, Dhaka",
   "contact": "Muzammel Haque Masum",
   "phone": "+880 1778-747558",
-  "email": "sakurazakajlc15@gmail.com"
+  "email": "sakurazakajlc15@gmail.com",
+  "site": "https://sakurazaka.mreducationbangladesh.com"
  },
  {
   "rank": 10,
@@ -143,7 +148,8 @@
   "address": "61 (3rd Fl), Gausul Azam Avenue, Sector 14, Uttara, Dhaka",
   "contact": "Mahfuzar Rahman Mondol",
   "phone": "+880 1715-984585",
-  "email": "greatwallbdlc@gmail.com"
+  "email": "greatwallbdlc@gmail.com",
+  "site": "https://www.greatwall.com.bd"
  },
  {
   "rank": 11,
@@ -153,7 +159,8 @@
   "address": "13/D Shatabdi Centre, 292 Inner Circular Road, Fakirapool, Dhaka",
   "contact": "Md Nesar Uddin",
   "phone": "+880 1716-313633",
-  "email": "nesarddn@gmail.com"
+  "email": "nesarddn@gmail.com",
+  "site": "https://www.rippananihongogakkou.com"
  },
  {
   "rank": 12,
@@ -163,7 +170,8 @@
   "address": "House 05 (2nd Fl), Block C, Main Road, Aftabnagar, Dhaka",
   "contact": "Kamrul Hasan Bhuiyan",
   "phone": "+880 1714-455060",
-  "email": "nipponedubd@gmail.com"
+  "email": "nipponedubd@gmail.com",
+  "site": "https://www.gcedubd.com"
  },
  {
   "rank": 13,
@@ -173,7 +181,8 @@
   "address": "House 10 (3rd Fl), Road 3, Sector 6, Uttara, Dhaka",
   "contact": "Md. Humayun Kabir",
   "phone": "+880 1724-973397",
-  "email": "chantojpn@gmail.com"
+  "email": "chantojpn@gmail.com",
+  "site": "https://www.chantoedu.com"
  },
  {
   "rank": 14,
@@ -183,7 +192,8 @@
   "address": "Shyamoli Cinema Complex (3rd Fl), 23/8B Block B, Shyamoli, Dhaka",
   "contact": "Ragib Shahriar",
   "phone": "+880 1795-539580",
-  "email": "shahrear.ichiban@gmail.com"
+  "email": "shahrear.ichiban@gmail.com",
+  "site": "https://www.ichiban.ac"
  },
  {
   "rank": 15,
@@ -193,7 +203,8 @@
   "address": "Khan Plaza (7th Fl), Plot 6, Road 1, Mirpur 10, Dhaka",
   "contact": "Imam Hossain",
   "phone": "+880 1703-856533",
-  "email": "studyjapan1@gmail.com"
+  "email": "studyjapan1@gmail.com",
+  "site": "https://www.pacificacademyjp.com"
  },
  {
   "rank": 16,
@@ -203,7 +214,8 @@
   "address": "Sheikh Villa, 19B/4 (1st Fl), Block F, Ring Road, Mohammadpur, Dhaka",
   "contact": "Md Abdul Hannan",
   "phone": "+880 1923-667309",
-  "email": "hannansunjp@gmail.com"
+  "email": "hannansunjp@gmail.com",
+  "site": "https://sunjtc.com"
  },
  {
   "rank": 17,
@@ -213,7 +225,8 @@
   "address": "FM Tower (5th Fl), 1/1-Ka East Raza Bazar, Farmgate, Dhaka",
   "contact": "Md Nazrul Islam",
   "phone": "+880 1894-430978",
-  "email": "evereducation.nazrul@gmail.com"
+  "email": "evereducation.nazrul@gmail.com",
+  "site": "https://www.evereducation.net"
  },
  {
   "rank": 18,
@@ -223,7 +236,8 @@
   "address": "44F/7 Rongon Tower (Level 5), West Panthapath, Dhaka",
   "contact": "Md Sirajul Islam (Sabuj)",
   "phone": "+880 1715-259621",
-  "email": "mgcjapan.official@gmail.com"
+  "email": "mgcjapan.official@gmail.com",
+  "site": "https://mgceducation.com"
  },
  {
   "rank": 19,
@@ -233,7 +247,8 @@
   "address": "House 509 (3rd Fl), 4A West Shewrapara, Mirpur, Dhaka",
   "contact": "Md Shafiqul Islam",
   "phone": "+880 1780-252850",
-  "email": "shafikul.hashigojlc@gmail.com"
+  "email": "shafikul.hashigojlc@gmail.com",
+  "site": "https://www.hashigojlc.com"
  },
  {
   "rank": 20,
@@ -243,7 +258,8 @@
   "address": "Ka-3/1-C Amir Complex, Bashundhara Main Road, Vatara, Dhaka",
   "contact": "Md. Muktarul Islam",
   "phone": "+880 1757-347422",
-  "email": "infoylc68@gmail.com"
+  "email": "infoylc68@gmail.com",
+  "site": "https://www.yasashibd.com"
  },
  {
   "rank": 21,
@@ -253,7 +269,8 @@
   "address": "218/3/A West Kafrul, Shewrapara (Metro Pillar 328), Dhaka",
   "contact": "Md Shakil Ahmed",
   "phone": "+880 1917-439947",
-  "email": "fleex.bd@gmail.com"
+  "email": "fleex.bd@gmail.com",
+  "site": "https://www.fleexeducation.com"
  },
  {
   "rank": 22,
@@ -263,7 +280,8 @@
   "address": "Ka-59/4, Nadda-Baridhara, Gulshan, Dhaka-1212",
   "contact": "Md Hanif",
   "phone": "+880 1749-650330, +880 1879-506277",
-  "email": "rakujlc@gmail.com"
+  "email": "rakujlc@gmail.com",
+  "site": "https://rakujlc.com"
  },
  {
   "rank": 23,
@@ -273,7 +291,8 @@
   "address": "A-61/4 (1st Fl), Ali Market, Khilkhet Bazar Road, Dhaka",
   "contact": "Mohammad Golam Kibria Bhuiyan",
   "phone": "+880 1715-458036",
-  "email": "jalc.bd2024@gmail.com"
+  "email": "jalc.bd2024@gmail.com",
+  "site": "https://www.japanambition.com"
  },
  {
   "rank": 24,
@@ -283,7 +302,8 @@
   "address": "Level 5, House 5, Avenue 1, Block B, Section 10, Mirpur, Dhaka",
   "contact": "Rezon Hossain",
   "phone": "+880 1922-448831",
-  "email": "ikigai.edu.bd@gmail.com"
+  "email": "ikigai.edu.bd@gmail.com",
+  "site": "https://ikigai.com.bd"
  },
  {
   "rank": 25,
@@ -293,7 +313,8 @@
   "address": "Momtaz Plaza (2nd Fl), House 7, Road 4, Dhanmondi, Dhaka",
   "contact": "Md. Nashir Uddin",
   "phone": "+880 1742-847896",
-  "email": "unilinkeducation56@gmail.com"
+  "email": "unilinkeducation56@gmail.com",
+  "site": "https://unilinkeducation.com"
  },
  {
   "rank": 26,
@@ -303,7 +324,8 @@
   "address": "Nagar Siddique Plaza (6th Fl), 3/7 Johnson Road, Dhaka",
   "contact": "Shakil Mahamud Badhun",
   "phone": "+880 1999-444415",
-  "email": "massivejapanbd@gmail.com"
+  "email": "massivejapanbd@gmail.com",
+  "site": "https://massivejapanese.com"
  },
  {
   "rank": 27,
@@ -313,7 +335,8 @@
   "address": "House 44, Road 7C, Sector 9, Uttara, Dhaka",
   "contact": "Khokon Mia",
   "phone": "+880 1732-409082",
-  "email": "khokon7mia@gmail.com"
+  "email": "khokon7mia@gmail.com",
+  "site": "https://tweducationbd.com"
  },
  {
   "rank": 28,
@@ -343,7 +366,8 @@
   "address": "House 152/2-D, Green Road, Panthapath, Dhaka",
   "contact": "K M Nazmul Haque",
   "phone": "+880 1896-441704",
-  "email": "info.getcbd@gmail.com"
+  "email": "info.getcbd@gmail.com",
+  "site": "https://bdgetc.com"
  },
  {
   "rank": 31,
@@ -363,7 +387,8 @@
   "address": "Plot 11 (5th Fl), Main Road 3, Section 7, Pallabi, Dhaka",
   "contact": "Md Masud Rana",
   "phone": "+880 1723-857907",
-  "email": "chairman.reiwa@gmail.com"
+  "email": "chairman.reiwa@gmail.com",
+  "site": "https://www.reiwabd.com"
  },
  {
   "rank": 33,
@@ -373,7 +398,8 @@
   "address": "Dhaka",
   "contact": "Alif Emran Sakil",
   "phone": "+880 1580-928405",
-  "email": "alifemranorg@gmail.com"
+  "email": "alifemranorg@gmail.com",
+  "site": "https://www.wasabiacademybd.com"
  },
  {
   "rank": 34,
@@ -393,7 +419,8 @@
   "address": "Dhaka",
   "contact": "Md Imran Hossain",
   "phone": "+880 1710-331448",
-  "email": "yumeeducationjp@gmail.com"
+  "email": "yumeeducationjp@gmail.com",
+  "site": "https://www.yumeedu.com"
  },
  {
   "rank": 36,
@@ -413,7 +440,8 @@
   "address": "Dhaka",
   "contact": "Mahbubur Rahman",
   "phone": "+880 1520-103230",
-  "email": "brightfcon@gmail.com"
+  "email": "brightfcon@gmail.com",
+  "site": "https://www.brightfcon.com"
  },
  {
   "rank": 38,
@@ -423,7 +451,8 @@
   "address": "Dhaka",
   "contact": "Md Masud Rana",
   "phone": "+880 1332-596136",
-  "email": "contact@jpili.com"
+  "email": "contact@jpili.com",
+  "site": "https://www.japanili.com"
  },
  {
   "rank": 39,
@@ -433,7 +462,8 @@
   "address": "Dhaka",
   "contact": "Md Lutfor Rahaman",
   "phone": "+880 1990-066255",
-  "email": "exiva.edu@gmail.com"
+  "email": "exiva.edu@gmail.com",
+  "site": "https://www.exivaedu.com"
  },
  {
   "rank": 40,
@@ -443,7 +473,8 @@
   "address": "Dhaka",
   "contact": "Md. Benoger Ahamed",
   "phone": "+880 1707-774437",
-  "email": "unityeducare@gmail.com"
+  "email": "unityeducare@gmail.com",
+  "site": "https://www.unityeducare.com"
  },
  {
   "rank": 41,
@@ -463,7 +494,8 @@
   "address": "Dhaka",
   "contact": "Sadequr Rahman Sarker",
   "phone": "+880 1977-885111",
-  "email": "nihonacademybd@gmail.com"
+  "email": "nihonacademybd@gmail.com",
+  "site": "https://www.nihonitbd.com"
  },
  {
   "rank": 43,
@@ -483,7 +515,8 @@
   "address": "Dhaka",
   "contact": "Md. Shahriar Nazim",
   "phone": "+880 1717-650606",
-  "email": "infokokusai95@gmail.com"
+  "email": "infokokusai95@gmail.com",
+  "site": "https://www.kokusaiedu.com"
  },
  {
   "rank": 45,
@@ -493,7 +526,8 @@
   "address": "Dhaka",
   "contact": "Md. Al-Amin",
   "phone": "+880 1734-859397",
-  "email": "ittouofficail@gmail.com"
+  "email": "ittouofficail@gmail.com",
+  "site": "https://www.ittoueducation.com"
  },
  {
   "rank": 46,
@@ -503,7 +537,8 @@
   "address": "Dhaka",
   "contact": "Mohammad Ahsanul Kabir Bhuiyan",
   "phone": "+880 1985-437665",
-  "email": "kabirjp09@gmail.com"
+  "email": "kabirjp09@gmail.com",
+  "site": "https://yumeiltc.com"
  },
  {
   "rank": 47,
@@ -513,7 +548,8 @@
   "address": "Dhaka",
   "contact": "Saiful Islam",
   "phone": "+880 1861-991144",
-  "email": "support@miraistudy.com.bd"
+  "email": "support@miraistudy.com.bd",
+  "site": "https://www.miraistudy.com.bd"
  },
  {
   "rank": 48,
@@ -533,7 +569,8 @@
   "address": "Dhaka",
   "contact": "Md Parvez",
   "phone": "+880 1960-083748",
-  "email": "bdeducationcentre748@gmail.com"
+  "email": "bdeducationcentre748@gmail.com",
+  "site": "https://www.bdeducentre.com"
  },
  {
   "rank": 50,
@@ -553,7 +590,8 @@
   "address": "Dhaka",
   "contact": "Sharif Hasan",
   "phone": "+880 1633-399901",
-  "email": "immigrationworld.info@gmail.com"
+  "email": "immigrationworld.info@gmail.com",
+  "site": "https://www.immigrationworld.com.bd"
  },
  {
   "rank": 52,
@@ -563,7 +601,8 @@
   "address": "Dhaka",
   "contact": "Anjan Das",
   "phone": "+880 1847-291886",
-  "email": "das.anjan@kaicom.jp"
+  "email": "das.anjan@kaicom.jp",
+  "site": "https://musubujb.com"
  },
  {
   "rank": 53,
@@ -573,7 +612,8 @@
   "address": "Dhaka",
   "contact": "Mohammad Hossain",
   "phone": "+880 1944-881111",
-  "email": "Jpbdfoundation@gmail.com"
+  "email": "Jpbdfoundation@gmail.com",
+  "site": "https://japanbangladeshfoundation.org"
  },
  {
   "rank": 54,
@@ -583,7 +623,8 @@
   "address": "Dhaka",
   "contact": "Md. Gulzar Rahman (Sobuj)",
   "phone": "+880 1327-358414",
-  "email": "dibnihongo.jb@gmail.com"
+  "email": "dibnihongo.jb@gmail.com",
+  "site": "https://daiichi-academy.com"
  },
  {
   "rank": 55,
@@ -603,7 +644,8 @@
   "address": "Dhaka",
   "contact": "Didarul Islam",
   "phone": "+880 1793-276196",
-  "email": "discoveryjlc@gmail.com"
+  "email": "discoveryjlc@gmail.com",
+  "site": "https://www.discoverygroupbd.com"
  },
  {
   "rank": 57,
@@ -623,7 +665,8 @@
   "address": "Dhaka",
   "contact": "Syeed Walliur Rahman",
   "phone": "+880 1873-979899",
-  "email": "rslec2004@gmail.com"
+  "email": "rslec2004@gmail.com",
+  "site": "https://studyabroadexpertise.com"
  },
  {
   "rank": 59,
@@ -633,7 +676,8 @@
   "address": "Narayanganj, Dhaka",
   "contact": "Abdur Rahman",
   "phone": "+880 1797-050180",
-  "email": "cherryblossomacademybd@gmail.com"
+  "email": "cherryblossomacademybd@gmail.com",
+  "site": "https://www.cherryblossomacademy.com"
  },
  {
   "rank": 60,
@@ -653,7 +697,8 @@
   "address": "Dhaka",
   "contact": "Farhad Islam Rajib",
   "phone": "+880 1816-572654",
-  "email": "gotoabroadedu@gmail.com"
+  "email": "gotoabroadedu@gmail.com",
+  "site": "https://www.edugta.com"
  },
  {
   "rank": 62,
@@ -673,7 +718,8 @@
   "address": "Dhaka",
   "contact": "Birbal Sarker",
   "phone": "+880 1713-868475",
-  "email": "kawauchi.japanese01@gmail.com"
+  "email": "kawauchi.japanese01@gmail.com",
+  "site": "https://kjlcjp.com"
  },
  {
   "rank": 64,
@@ -683,7 +729,8 @@
   "address": "Dhaka",
   "contact": "Abduss Samad",
   "phone": "+880 1328-178655",
-  "email": "bageshut@gmail.com"
+  "email": "bageshut@gmail.com",
+  "site": "https://www.japangate-ltc.com"
  },
  {
   "rank": 65,
@@ -713,7 +760,8 @@
   "address": "Dhaka",
   "contact": "Hasib Mollah",
   "phone": "+880 1821-865108",
-  "email": "aishinedu.bd@gmail.com"
+  "email": "aishinedu.bd@gmail.com",
+  "site": "https://www.aishineducation.com"
  },
  {
   "rank": 68,
@@ -723,7 +771,8 @@
   "address": "Dhaka",
   "contact": "Md Shah Alauddin Mollah",
   "phone": "+880 1911-308446, +880 1711-392821",
-  "email": "excel.education00@gmail.com"
+  "email": "excel.education00@gmail.com",
+  "site": "https://www.eetcbd.com"
  },
  {
   "rank": 69,
@@ -743,7 +792,8 @@
   "address": "Dhaka",
   "contact": "MD. Sumon Sikder",
   "phone": "+880 1726-203672",
-  "email": "sumon5628@gmail.com"
+  "email": "sumon5628@gmail.com",
+  "site": "https://sites.google.com/view/iconconsultancy"
  },
  {
   "rank": 71,
@@ -763,7 +813,8 @@
   "address": "Dhaka",
   "contact": "Kawsar Alam",
   "phone": "+81 80-6472-5432",
-  "email": "alam@krsunriseinternational.com"
+  "email": "alam@krsunriseinternational.com",
+  "site": "https://hajimeeducation.com"
  },
  {
   "rank": 73,
@@ -773,7 +824,8 @@
   "address": "Dhaka",
   "contact": "Anisul Haque",
   "phone": "+880 1927-198464",
-  "email": "meiko.dhaka@gmail.com"
+  "email": "meiko.dhaka@gmail.com",
+  "site": "https://meikobd.com"
  },
  {
   "rank": 74,
@@ -783,7 +835,8 @@
   "address": "Dhaka",
   "contact": "MD Tarek",
   "phone": "+880 1632-786400",
-  "email": "tarekuljapan@gmail.com"
+  "email": "tarekuljapan@gmail.com",
+  "site": "https://www.bja.jp"
  },
  {
   "rank": 75,
@@ -793,7 +846,8 @@
   "address": "Dhaka",
   "contact": "Professor Dr Shaikh Mahmud Alam",
   "phone": "+880 1613-025472",
-  "email": "prof.mahmud72@gmail.com"
+  "email": "prof.mahmud72@gmail.com",
+  "site": "https://www.hopefulcp.com"
  },
  {
   "rank": 76,
@@ -813,7 +867,8 @@
   "address": "Dhaka",
   "contact": "Nasir Uddin",
   "phone": "+880 1874-927932",
-  "email": "Kokorojlcbd@gmail.com"
+  "email": "Kokorojlcbd@gmail.com",
+  "site": "https://www.kokorojlc.com"
  },
  {
   "rank": 78,
@@ -843,7 +898,8 @@
   "address": "Dhaka",
   "contact": "Md. Sajib Hossain",
   "phone": "+880 1812-542969",
-  "email": "maseducare.bd@gmail.com"
+  "email": "maseducare.bd@gmail.com",
+  "site": "https://www.maseducare.com"
  },
  {
   "rank": 81,
@@ -863,7 +919,8 @@
   "address": "Narayanganj, Dhaka",
   "contact": "Muhammad Abdush Shaqur",
   "phone": "+880 1796-547778",
-  "email": "japaneducationjobcenter@gmail.com"
+  "email": "japaneducationjobcenter@gmail.com",
+  "site": "https://rijikint.com"
  },
  {
   "rank": 83,
@@ -873,7 +930,8 @@
   "address": "Dhaka",
   "contact": "Jahedul Islam Jahid",
   "phone": "+880 1714-402428",
-  "email": "japanyumebd@gmail.com"
+  "email": "japanyumebd@gmail.com",
+  "site": "https://www.japanyume.com"
  },
  {
   "rank": 84,
@@ -883,7 +941,8 @@
   "address": "Bagerhat, Dhaka",
   "contact": "Md Al Emran",
   "phone": "+880 1740-301508",
-  "email": "annurjlanguage101@gmail.com"
+  "email": "annurjlanguage101@gmail.com",
+  "site": "https://www.annurbd.net"
  },
  {
   "rank": 85,
@@ -893,7 +952,8 @@
   "address": "Dhaka",
   "contact": "Md. Maruf Khan",
   "phone": "+880 1819-443498",
-  "email": "bjlsbd@gmail.com"
+  "email": "bjlsbd@gmail.com",
+  "site": "https://www.basicjls.com"
  },
  {
   "rank": 86,
@@ -903,7 +963,8 @@
   "address": "Dhaka",
   "contact": "Kafi Hasan",
   "phone": "+880 1722-123451",
-  "email": "eduworldofficail1@gmail.com"
+  "email": "eduworldofficail1@gmail.com",
+  "site": "https://www.eduworldacademybd.com"
  },
  {
   "rank": 87,
