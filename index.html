@@ -40,6 +40,53 @@ table.sched{display:block;overflow-x:auto;max-width:100%}
 @media print{table.sched{display:table;overflow:visible}}
 .fld{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:#333}.fld select,.fld input{width:100%;font:inherit;font-weight:400;font-size:14px;padding:8px;border:1px solid #999;border-radius:6px;background:#fff}.card select,.card input,.card textarea{font-family:inherit}
 .lmapday{isolation:isolate;position:relative;z-index:0}
+
+/* ===== Premium theme (screen) ===== */
+:root{--navy:#1d2f52;--ink:#1b2433;--gold:#b8923a;--line:#e1e5ec;--soft:#f4f6fa;--mut:#5b667a}
+body{color:var(--ink);background:#f3f4f7;letter-spacing:.1px;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+header{background:linear-gradient(135deg,#16254a,#24396a);border-bottom:3px solid var(--gold);padding:16px 22px}
+h1{font-size:19px;letter-spacing:.3px;font-weight:700}header p{opacity:.8}
+.bar{background:#fff;border-bottom:1px solid var(--line);padding:10px 22px}
+.bar input,.bar select,.bar button,.chip,.btn{border:1px solid #cfd6e2;border-radius:10px;background:#fff;color:var(--ink);transition:background .15s,border-color .15s,box-shadow .15s}
+.bar button:hover,.chip:hover,.btn:hover{background:var(--soft);border-color:#aeb8cc}
+.bar input:focus,.sched input:focus,.sched select:focus,.sched textarea:focus,.fld input:focus,.fld select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,47,82,.12)}
+.on.chip,.chip.on,.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs{background:#fff;padding:10px 22px 0;border-bottom:1px solid var(--line)}
+.tabs button{border:1px solid transparent;border-bottom:none;background:transparent;color:var(--mut);padding:10px 15px;border-radius:12px 12px 0 0;font-weight:600;transition:background .15s,color .15s}
+.tabs button:hover{background:var(--soft);color:var(--ink)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.tabs .sub{border-top:1px solid var(--line)}.tabs .sub button{border:1px solid #d5dbe6;border-radius:999px;background:#fff;color:var(--ink);padding:6px 14px;font-weight:500}
+.tabs .sub button.on{background:var(--navy);color:#fff;box-shadow:none}
+.pane{padding:18px 22px 36px}
+table{border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{border:0;border-bottom:1px solid #edf0f5;border-right:1px solid #f1f3f7;padding:9px 10px}
+th{background:var(--navy);color:#fff;font-weight:600;font-size:12px;letter-spacing:.4px;text-transform:none;border-right:1px solid rgba(255,255,255,.12)}
+tr:last-child>td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+tbody tr:hover>td{background:#fafbfd}
+.S td{background:#fbeee6}.A td.t,.A td.r{background:#fbf0cf}.A td.n{background:#fdf6df}.B td.t,.B td.r{background:#e8f0f9}.C td.t,.C td.r{background:#f0f1f3}.O td.t,.O td.r{background:#eaf3e6}.S td.t,.S td.r{background:#f2cdb3}
+.st-booked>td{background:#eff7f1!important;box-shadow:none}.st-booked>td:first-child{box-shadow:inset 3px 0 0 #3f8f5b}
+.st-visited>td{background:#eef3fa!important}.st-visited>td:first-child{box-shadow:inset 3px 0 0 #4a78b5}
+.st-called>td{background:#fcf8ea!important}.st-called>td:first-child{box-shadow:inset 3px 0 0 #c9a227}
+.st-follow>td{background:#fcf1e8!important}.st-follow>td:first-child{box-shadow:inset 3px 0 0 #d98a43}
+.st-no>td{background:#f3f4f6!important}
+.sched input,.sched select,.sched textarea,.fld input,.fld select{border:1px solid #d3d9e4;border-radius:8px;background:#fff}
+table.sched{display:block;overflow-x:auto;border-radius:12px}
+.card{border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(20,30,50,.05),0 4px 14px rgba(20,30,50,.04);padding:14px 16px}
+.zone h3{background:linear-gradient(90deg,#e6ebf5,#f3f6fb);border-left:4px solid var(--gold);border-radius:10px;color:var(--navy);padding:8px 12px}
+.why{background:#f1f7f2;border-left:3px solid #3f8f5b;border-radius:8px}
+.warn{border-radius:10px}
+.bd{border-radius:6px;padding:2px 8px;font-weight:600;letter-spacing:.3px}.bd.aj{background:var(--navy)}.bd.bs{background:#3b7a57}
+/* day blocks */
+.day{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(20,30,50,.05),0 8px 24px rgba(20,30,50,.05);margin:20px 0;overflow:hidden}
+.day>h3{margin:0;padding:13px 18px;background:linear-gradient(135deg,#16254a,#24396a);color:#fff;font-size:16px;font-weight:700;letter-spacing:.3px;border-bottom:3px solid var(--gold)}
+.day>h3 .note{color:#cfd8ea;font-weight:500;font-size:12.5px;margin-left:6px}
+.day>.tw>table,.day>table{border:0;border-radius:0;box-shadow:none}
+.day>p.note{padding:14px 18px;margin:0;color:var(--mut)}
+.day>.tw{overflow-x:auto}.day table,.day table.sched{width:100%!important;display:table}.day>.tw>table.sched{display:table}@media(max-width:700px){.day table,.day table.sched{display:block;overflow-x:auto}}.day>div:not(.tw):not(.noprint){padding:0 18px}
+.day>.noprint{padding:10px 18px 14px}
+.day td:first-child b{font-size:14px;color:var(--navy)}
+.note{color:var(--mut)}
+
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bar,.tabs,.noprint,.leaflet-control-container,header p{display:none!important}
@@ -54,6 +101,22 @@ h2,h3,h4{break-after:avoid;page-break-after:avoid}.zone h3{font-size:12.5px;padd
 .svgmap{max-height:250px}.lmapday{height:270px!important}#map,#bmap{height:300px}
 .sched input,.sched select,.sched textarea{border:none;padding:0;appearance:none;-webkit-appearance:none;background:none;font-size:10.5px}.sched textarea{height:auto}
 .badge{-webkit-print-color-adjust:exact}
+}
+
+/* ===== Premium theme (print): one day per page ===== */
+@media print{
+header{background:#1d2f52!important;border-bottom:3px solid #b8923a}
+table{border-collapse:collapse;border-radius:0;overflow:visible;border:1px solid #333}
+th,td{border:.6px solid #444!important;padding:4px 6px}
+th{background:#1d2f52!important;color:#fff!important}
+tbody tr:hover>td{background:inherit}
+.day{border:1px solid #333;border-radius:10px;box-shadow:none;margin:0 0 10px;overflow:visible;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+.day:last-of-type{break-after:auto;page-break-after:auto}
+.day>h3{border-radius:9px 9px 0 0;font-size:14px;padding:9px 14px;background:#1d2f52!important;color:#fff!important}
+.day>h3 .note{color:#dfe6f3!important}
+.day>.tw,.day table.sched{overflow:visible}
+.card{border-radius:10px;box-shadow:none;border:.8px solid #555}
+.st-booked>td{background:#eff7f1!important}.st-visited>td{background:#eef3fa!important}
 }
 </style></head><body>
 <header><h1 id="h1"></h1><p id="sub"></p></header>
@@ -719,8 +782,8 @@ function renderCL(){const P=$("p-cl"),sts=U2.status[lang].split("|");
 function vlMap(K,id,name,addr){let u="";if(K==="aj"){const p=PLAN.find(q=>q.id===id)||{};u=mapUrl(p.map||(p.lat!=null?p.lat+","+p.lng:""))}else{const r=B[+id.slice(6)]||{};u=mapUrl(r.map)}return u||gm({name,address:addr})}
 function renderVL(){const P=$("p-vl"),days=[...DAYS];let n=new Set(),body="";
  days.forEach(d=>{const list=[...(C[d]||[]).map(x=>({...x,K:"aj"})),...(CB[d]||[]).map(x=>({...x,K:"bs"}))].filter(x=>x.s).sort((a,b)=>String(a.t||"").localeCompare(String(b.t||"")));if(!list.length)return;
-  body+=`<h3 style="margin:14px 0 4px;background:#dfe9f5;padding:6px 10px;border-radius:6px">📅 ${esc(dl(d))} <span class="note">(${list.length})</span></h3><div class="tw"><table class="sched" style="width:100%"><thead><tr><th>⏰</th><th>★</th><th>${esc(U3.wcol[lang].split("|")[0])}</th><th>📞</th><th>📍</th><th></th></tr></thead><tbody>`+list.map(x=>{const sc=schoolOf(x.K,x.s),tel=String(sc.phone||"").split(",")[0].replace(/[^+\d]/g,""),tier=x.K==="aj"?((D.find(q=>q.id===x.s)||{}).tier||"O"):tierOfName(sc.name);n.add(x.K+x.s);
-   return `<tr class="${x.ok?"st-booked":""}"><td class="c"><b>${esc(x.t||"—")}</b><br>${x.ok?"✔":"⏳"}</td><td class="c">${tierBadge(tier)}</td><td><b>${esc(sc.name)}</b>${wl(x.K==="aj"?siteAJ(x.s):siteBS(sc.name))} <span class="bd ${x.K}">${x.K==="aj"?"AJLIB":"BSSAJ"}</span><div class="note">${esc(sc.addr||"")}</div></td><td>${sc.phone?`<a href="tel:${esc(tel)}">${esc(sc.phone)}</a>${waA(tel)}`:"—"}</td><td><a href="${esc(vlMap(x.K,x.s,sc.name,sc.addr))}" target="_blank" rel="noopener">${esc(U3.mapopen[lang])}</a></td><td class="noprint"><button class="btn" data-vlm="${esc(x.K)}|${esc(x.s)}">✉</button></td></tr>`}).join("")+`</tbody></table></div>`});
+  body+=`<div class="day"><h3>📅 ${esc(dl(d))} <span class="note">(${list.length})</span></h3><div class="tw"><table class="sched" style="width:100%"><thead><tr><th>⏰</th><th>★</th><th>${esc(U3.wcol[lang].split("|")[0])}</th><th>📞</th><th>📍</th><th class="noprint"></th></tr></thead><tbody>`+list.map(x=>{const sc=schoolOf(x.K,x.s),tel=String(sc.phone||"").split(",")[0].replace(/[^+\d]/g,""),tier=x.K==="aj"?((D.find(q=>q.id===x.s)||{}).tier||"O"):tierOfName(sc.name);n.add(x.K+x.s);
+   return `<tr class="${x.ok?"st-booked":""}"><td class="c"><b>${esc(x.t||"—")}</b><br>${x.ok?"✔":"⏳"}</td><td class="c">${tierBadge(tier)}</td><td><b>${esc(sc.name)}</b>${wl(x.K==="aj"?siteAJ(x.s):siteBS(sc.name))} <span class="bd ${x.K}">${x.K==="aj"?"AJLIB":"BSSAJ"}</span><div class="note">${esc(sc.addr||"")}</div></td><td>${sc.phone?`<a href="tel:${esc(tel)}">${esc(sc.phone)}</a>${waA(tel)}`:"—"}</td><td><a href="${esc(vlMap(x.K,x.s,sc.name,sc.addr))}" target="_blank" rel="noopener">${esc(U3.mapopen[lang])}</a></td><td class="noprint"><button class="btn" data-vlm="${esc(x.K)}|${esc(x.s)}">✉</button></td></tr>`}).join("")+`</tbody></table></div></div>`});
  P.innerHTML=`<h2 style="margin:6px 0">${esc(U3.vlt[lang])}</h2><p class="note">${esc(U3.vlnote[lang])}</p><div class="note" style="background:#fff3cd;padding:6px 10px;border-radius:6px;margin:6px 0">${esc(U3.vlfair[lang])}</div>`+(body?`<p><b>${esc(U3.vlcount[lang].replace("{n}",n.size))}</b></p>`+body:`<p class="note">${esc(U3.vlempty[lang])}</p>`);
  P.querySelectorAll("[data-vlm]").forEach(b=>b.onclick=()=>{const[K,id]=b.dataset.vlm.split("|");openMsg(K,id)})}
 function render(){bsBackfill();syncCalls();head();if(tab==="help")renderHelp();if(tab==="map")renderMapTab();if(tab==="hotel")renderHotel();if(tab==="cl")renderCL();if(tab==="vl")renderVL();if(tab==="web")renderWeb();if(tab==="msg")renderMsg();if(tab==="report")renderReport();if(tab==="data")renderData();if(tab==="ov")renderOv();if(tab==="brief")renderBrief();if(tab==="cal")renderCal("aj");if(tab==="bcal")renderCal("bs");if(tab==="bssaj")renderBssaj();if(tab==="bmem")renderMem();if(tab==="bdet")renderBdet();if(tab==="all")renderAll();if(tab==="plan")renderPlan();if(tab==="detail")renderDetail();if(tab==="sched")renderSched()}
