@@ -168,11 +168,11 @@ function delPlan(id){if(CUS.some(c=>c.id===id)){CUS=CUS.filter(c=>c.id!==id);sav
  DAYS.forEach(d=>{C[d]=(C[d]||[]).filter(x=>x.s!==id)});saveC();delete S[id];save();applyCUS()}
 function editPlan(id,o){const c=CUS.find(x=>x.id===id);if(c){Object.assign(c,o);saveCUS()}else{OVR[id]={...(OVR[id]||{}),...o};saveOVR()}applyCUS()}
 applyCUS();
-function setTab(t){tab=t;render()}
+function setTab(t){if(t==="sched"||t==="bssaj")t="cl";tab=t;render()}
 function head(){document.documentElement.lang=lang;$("lang").value=lang;$("h1").textContent=UI.title[lang];$("sub").textContent=UI.sub[lang];
  pgTools();
  const ORD=["ov","brief","all","detail","cal","sched","bmem","bssaj","bcal"],nm={};U2.tabs[lang].split("|").forEach((n,i)=>nm[ORD[i]]=n);nm.help=U3.helpt[lang];nm.map=U3.maptab[lang];nm.hotel=U3.hotelt[lang];nm.msg=U3.msgt[lang];nm.web=U3.webt[lang];nm.cl=U3.clt[lang];nm.vl=U3.vlt[lang];nm.report=U3.reportt[lang];nm.data=U3.datat[lang];
- const NAV=[["ov",["ov"]],["map",["map"]],["hotel",["hotel"]],["brief",["brief"]],["aj",["all","detail","sched"]],["bs",["bmem","bdet","bssaj"]],["cl",["cl"]],["vl",["vl"]],["web",["web"]],["msg",["msg"]],["report",["report"]],["data",["data"]],["help",["help"]]],keys=NAV.flatMap(g=>g[1]);
+ const NAV=[["ov",["ov"]],["map",["map"]],["hotel",["hotel"]],["brief",["brief"]],["aj",["all","detail"]],["bs",["bmem","bdet"]],["cl",["cl"]],["vl",["vl"]],["web",["web"]],["msg",["msg"]],["report",["report"]],["data",["data"]],["help",["help"]]],keys=NAV.flatMap(g=>g[1]);
  const cur=NAV.find(g=>g[1].includes(tab)),strip=s=>s.replace(/^(AJLIB|BSSAJ)[:：]\s*/,"");window.LASTSUB=window.LASTSUB||{};LASTSUB[cur[0]]=tab;
  $("tabs").innerHTML=`<div class="top">${NAV.map(g=>`<button class="${cur===g?"on":""} ${g[0]==="bs"?"bs":""}" data-g="${g[0]}">${esc(g[0]==="aj"?"AJLIB":g[0]==="bs"?"BSSAJ":nm[g[1][0]])}</button>`).join("")}</div>${cur[1].length>1?`<div class="sub ${cur[0]}">${cur[1].map(k=>`<button class="${tab===k?"on":""}" data-k="${k}">${esc(strip(nm[({bmem:"all",bdet:"detail",bcal:"cal",bssaj:"sched"})[k]||k]))}</button>`).join("")}</div>`:""}`;
  $("tabs").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>setTab(b.dataset.k));
@@ -250,7 +250,7 @@ function pcard(p){const id=esc(p.id);let ctl=`<div class="noprint" style="margin
  if(PED===p.id){const f=(k,v,ph)=>`<input data-pf="${k}" placeholder="${esc(ph)}" value="${esc(v||"")}" style="padding:6px;border:1px solid #999;border-radius:6px;font:inherit;font-size:13px">`;
   ctl=`<div class="noprint" style="display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:6px">${f("name",p.name,U3.fname[lang])}${f("address",p.address,U3.faddr[lang])}${f("phone",p.phone,U3.fphone[lang])}${f("contact",p.contact,U3.fcontact[lang])}${f("email",p.email,"Email")}${f("map",p.map||(p.lat!=null?p.lat+","+p.lng:""),U3.mapph[lang])}<div><button class="btn" data-psave="${id}">${esc(U3.saveb[lang])}</button> <button class="btn" data-pcancel="1">${esc(U3.cancelb[lang])}</button></div></div>`}
  return schoolCard(p,true).replace(/<\/div>\s*$/,ctl+resForm(p.name)+"</div>")}
-function renderAddForm(){const el=$("addf"),host=tab==="detail"?$("p-detail"):$("p-sched");if(el.parentNode!==host)host.insertBefore(el,host.firstChild);if(el.dataset.lang===lang&&el.dataset.n==String(PLAN.length))return;el.dataset.lang=lang;el.dataset.n=PLAN.length;
+function renderAddForm(){const el=$("addf"),host=tab==="cl"?$("cl-forms"):tab==="detail"?$("p-detail"):$("p-sched");if(el.parentNode!==host)host.insertBefore(el,host.firstChild);if(el.dataset.lang===lang&&el.dataset.n==String(PLAN.length))return;el.dataset.lang=lang;el.dataset.n=PLAN.length;
  const opts=D.filter(d=>d.id&&!PLAN.some(p=>p.id===d.id)).map(d=>`<option value="${esc(d.id)}">${esc(d.id.replace("AJLIB-",""))} · ${esc(d.name)}</option>`).join("");
  const inp=(id,ph)=>`<input id="${id}" placeholder="${esc(ph)}" style="padding:7px 8px;border:1px solid #999;border-radius:6px;font:inherit;font-size:13px">`;
  el.innerHTML=`<details class="card noprint"><summary style="cursor:pointer;font-weight:700;font-size:15px">${esc(U3.addsch[lang])}</summary><div style="display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:8px"><select id="addsel" style="padding:7px;border:1px solid #999;border-radius:6px"><option value="">${esc(U3.pickaj[lang])}</option>${opts}</select>${inp("af-name",U3.fname[lang])}${inp("af-addr",U3.faddr[lang])}${inp("af-phone",U3.fphone[lang])}${inp("af-email","Email")}${inp("af-contact",U3.fcontact[lang])}${inp("af-map",U3.mapph[lang])}<select id="af-z" style="padding:7px;border:1px solid #999;border-radius:6px"><option value="auto" selected>${esc(U3.zauto[lang])}</option>${["A","B","C","D","E"].map(z=>`<option value="${z}">${esc(U2.zones[z][lang])}</option>`).join("")}</select><button class="btn" id="af-go">${esc(U3.addgo[lang])}</button></div><div class="note" id="af-msg" style="color:#c62828"></div></details>`;
@@ -316,7 +316,7 @@ function bord(F){let L=B.map((r,i)=>[r,i]).filter(([r,i])=>(F.st==="*"||(r.statu
 let LZB=null;const bhdr=(r,F,cs)=>{if(F.v==="pri")return"";const z=bzone(r);if(z===LZB)return"";LZB=z;return `<tr><td colspan="${cs}" style="background:#dcefdc;font-weight:700;font-size:14px">📍 ${esc(bzl(z))}</td></tr>`};
 function delBRow(i){[CB].forEach(cb=>DAYS.concat(["2027-01-12"]).forEach(d=>{if(!cb[d])return;cb[d]=cb[d].filter(x=>x.s!=="bssaj:"+i).map(x=>{const m=/^bssaj:(\d+)$/.exec(x.s||"");if(m&&+m[1]>i)x.s="bssaj:"+(+m[1]-1);return x})}));B.splice(i,1);saveB();saveCB()}
 let BED=null;
-function renderBAdd(){const host=tab==="bdet"?$("p-bdet"):$("p-bssaj"),el=$("baddf");if(el.parentNode!==host)host.insertBefore(el,host.firstChild);el.style.display="";const sig=lang+B.length;if(el.dataset.sig===sig)return;el.dataset.sig=sig;
+function renderBAdd(){const host=tab==="cl"?$("cl-forms"):tab==="bdet"?$("p-bdet"):$("p-bssaj"),el=$("baddf");if(el.parentNode!==host)host.insertBefore(el,host.firstChild);el.style.display="";const sig=lang+B.length;if(el.dataset.sig===sig)return;el.dataset.sig=sig;
  const opts=MEM.filter(m=>m.org&&!B.some(r=>nrm(r.name)===nrm(m.org))).map(m=>`<option value="${m.n}">${esc(m.org)}</option>`).join("");
  const inp=(id,ph)=>`<input id="${id}" placeholder="${esc(ph)}" style="padding:7px 8px;border:1px solid #999;border-radius:6px;font:inherit;font-size:13px">`;
  el.innerHTML=`<details class="card noprint" style="border-color:#2e7d32"><summary style="cursor:pointer;font-weight:700;font-size:15px">${esc(U3.baddh[lang])}</summary><div style="display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:8px"><select id="bsel" style="padding:7px;border:1px solid #999;border-radius:6px"><option value="">${esc(U3.bpick[lang])}</option>${opts}</select>${inp("bf-name",U3.fname[lang])}${inp("bf-addr",U3.faddr[lang])}${inp("bf-phone",U3.fphone[lang])}${inp("bf-email","Email")}${inp("bf-contact",U3.fcontact[lang])}${inp("bf-map",U3.mapph[lang])}<select id="bf-zone" style="padding:7px;border:1px solid #999;border-radius:6px"><option value="">${esc(U3.bzone[lang])}: ${esc(U3.bzauto[lang])}</option>${BZ.map(z=>`<option value="${z}">${esc(bzl(z))}</option>`).join("")}</select><button class="btn" id="bf-go">${esc(U3.addgo[lang])}</button></div><div class="note" id="bf-msg" style="color:#c62828"></div></details>`;
@@ -761,29 +761,46 @@ function renderWeb(){const P=$("p-web"),h=U3.wcol[lang].split("|");
  $("w-q").oninput=()=>{WF.q=$("w-q").value;$("w-body").innerHTML=webBody();wireWeb()};
  P.querySelectorAll("[data-wf]").forEach(b=>b.onclick=()=>{WF.f=b.dataset.wf;renderWeb()});wireWeb()}
 
-let CLF={q:"",a:"*",s:"*"};
-function clRows(){const rows=[],bsSeen=new Set();
- PLAN.forEach(p=>{const d=D.find(x=>x.id===p.id)||{};const r=recOf("aj",p.id);rows.push({K:"aj",id:p.id,name:p.name,tier:d.tier||"O",phone:p.phone,as:MEM.some(m=>m.aj===p.id)?"AJLIB + BSSAJ":"AJLIB",st:r.status||"none",site:siteAJ(p.id)});
-  MEM.filter(m=>m.aj===p.id).forEach(m=>bsSeen.add(nrm(m.org)));bsSeen.add(nrm(p.name))});
- B.forEach((r,i)=>{if(!r.name||bsSeen.has(nrm(r.name)))return;rows.push({K:"bs",id:"bssaj:"+i,name:r.name,tier:tierOfName(r.name),phone:r.phone,as:"BSSAJ",st:r.status||"none",site:siteBS(r.name)})});
- return rows.sort((a,b)=>TORD.indexOf(a.tier)-TORD.indexOf(b.tier)||a.name.localeCompare(b.name))}
+let CLF={q:"",a:"*",s:"*",z:"*",v:"loc"};
+let CLZC=null;
+function clCent(){const o={};["A","B","C"].forEach(z=>{const L=PLAN.filter(p=>p.z===z&&p.lat!=null);if(L.length)o[z]=[L.reduce((a,p)=>a+p.lat,0)/L.length,L.reduce((a,p)=>a+p.lng,0)/L.length]});return o}
+function clUZone(r){const c=parseLL(r.map)||kwLL(r.addr);if(!c)return"D";const ce=clCent();let best="E",bd=1e9;Object.keys(ce).forEach(z=>{const d=hav(c,ce[z]);if(d<bd){bd=d;best=z}});return bd>25?"E":best}
+function clRows(){const rows=[],seen=new Set();
+ PLAN.forEach(p=>{const s=S[p.id]=S[p.id]||{};seen.add(nrm(p.name));MEM.filter(m=>m.aj===p.id).forEach(m=>seen.add(nrm(m.org)));
+  rows.push({K:"aj",id:p.id,rec:s,name:p.name,addr:hasAddr(p)?p.address:"",phone:p.phone||"",z:p.z||"D",tier:(D.find(x=>x.id===p.id)||{}).tier||"O",site:siteAJ(p.id),map:p.map||(p.lat!=null?p.lat+","+p.lng:""),both:MEM.some(m=>m.aj===p.id),order:p.order||0})});
+ B.forEach((r,i)=>{if(!r.name||seen.has(nrm(r.name)))return;rows.push({K:"bs",id:"bssaj:"+i,rec:r,name:r.name,addr:r.addr||"",phone:r.phone||"",z:clUZone(r),tier:tierOfName(r.name),site:siteBS(r.name),map:r.map||"",both:false,order:1000+i})});
+ return rows}
+function clSort(rows){const zo="ABCDE";return rows.sort((a,b)=>CLF.v==="pri"?TORD.indexOf(a.tier)-TORD.indexOf(b.tier)||a.order-b.order:zo.indexOf(a.z)-zo.indexOf(b.z)||TORD.indexOf(a.tier)-TORD.indexOf(b.tier)||a.order-b.order)}
 function clBody(){const sts=U2.status[lang].split("|"),q=CLF.q.trim().toLowerCase(),all=clRows();
- const ok=r=>(CLF.a==="*"||(CLF.a==="aj"?r.as.indexOf("AJLIB")===0:r.as.indexOf("BSSAJ")>=0))&&(CLF.s==="*"||r.st===CLF.s)&&(!q||(r.name+" "+(r.phone||"")).toLowerCase().includes(q));
- const rows=all.filter(ok);if(!rows.length)return `<tr><td colspan="7" class="note">${esc(U3.clempty[lang])}</td></tr>`;
- return rows.map((r,i)=>{const tel=String(r.phone||"").split(",")[0].replace(/[^+\d]/g,""),locked=r.st==="booked"||r.st==="visited";
-  const opts=U2.stkeys.map((k,j)=>`<option value="${k}"${r.st===k?" selected":""}${(k==="booked"||k==="visited")&&r.st!==k?" disabled":""}>${esc(sts[j])}</option>`).join("");
-  return `<tr class="st-${r.st}"><td class="c">${i+1}</td><td class="c">${tierBadge(r.tier)}</td><td><b>${esc(r.name)}</b>${wl(r.site)} <span class="bd ${r.K}">${esc(r.as)}</span></td><td>${r.phone?`<a href="tel:${esc(tel)}">${esc(r.phone)}</a>${waA(tel)}`:"—"}</td><td><select data-clst="${esc(r.K)}|${esc(r.id)}">${opts}</select></td><td>${callCell(r.K,r.id)}</td><td class="noprint"><button class="btn" data-clm="${esc(r.K)}|${esc(r.id)}">✉ ${esc(U3.clmsg[lang])}</button></td></tr>`}).join("")}
-function wireCL(){const P=$("p-cl");wireCalls(P,()=>{$("cl-body").innerHTML=clBody();wireCL()});P.querySelectorAll("[data-clst]").forEach(s=>s.onchange=()=>{const[K,id]=s.dataset.clst.split("|"),r=recOf(K,id);r.status=s.value==="none"?"":s.value;if(s.value==="none")delete r.status;K==="aj"?save():saveB();$("cl-body").innerHTML=clBody();wireCL()});
+ const ok=r=>(CLF.a==="*"||(CLF.a==="aj"?r.K==="aj":r.K==="bs"))&&(CLF.s==="*"||(r.rec.status||"none")===CLF.s)&&(CLF.z==="*"||r.z===CLF.z)&&(!q||(r.name+" "+r.phone+" "+r.addr).toLowerCase().includes(q));
+ const rows=clSort(all.filter(ok));if(!rows.length)return `<tr><td colspan="11" class="note">${esc(U3.clempty[lang])}</td></tr>`;
+ let lz=null,n=0;return rows.map(r=>{n++;const s=r.rec,tel=String(r.phone).split(",")[0].replace(/[^+\d]/g,""),k=esc(r.K)+"|"+esc(r.id);
+  let hd="";if(CLF.v!=="pri"&&r.z!==lz){lz=r.z;const c=rows.filter(x=>x.z===r.z).length;hd=`<tr class="zh"><td colspan="11" style="background:#e6ebf5;font-weight:700;font-size:14px;color:var(--navy)">📍 ${esc(U2.zones[r.z][lang])} <span class="note">(${c})</span></td></tr>`}
+  const inp=(f,type)=>`<input${type?` type="${type}"`:""}${type==="date"?' min="2027-01-13" max="2027-01-18"':""} data-ck="${k}|${f}" value="${esc(s[f]||"")}">`;
+  return hd+`<tr data-k="${esc(r.K)}" class="st-${s.status||"none"}"><td class="c">${n}</td><td><b>${esc(r.name)}</b>${wl(r.site)} ${tierBadge(r.tier)} <span class="bd ${r.K}">${r.K==="aj"?(r.both?"AJLIB + BSSAJ":"AJLIB"):"BSSAJ"}</span><div class="note">${r.addr?esc(r.addr):esc(U2.noaddr[lang])}</div>${mapBox(r.map,`<input data-ckm="${k}" value="${esc(r.map||"")}" placeholder="${esc(U3.mapph[lang])}" style="width:100%">`)}</td><td>${esc(U2.zones[r.z][lang])}</td><td>${r.phone?`<a href="tel:${esc(tel)}">${esc(r.phone)}</a>${waA(tel)}`:"—"}</td>
+  <td><select data-ck="${k}|status">${U2.stkeys.map((x,i)=>`<option value="${x}"${(s.status||"none")===x?" selected":""}>${esc(sts[i])}</option>`).join("")}</select>${schCtl(r.K,r.id,s)}</td><td>${inp("date","date")}</td><td>${inp("time","time")}</td><td>${inp("person")}</td><td><textarea data-ck="${k}|notes">${esc(s.notes||"")}</textarea></td><td>${callCell(r.K,r.id)}</td><td class="noprint" style="white-space:nowrap"><button class="btn" data-cle="${k}" title="${esc(U3.editb[lang])}">✎</button> <button class="btn" data-clx="${k}" title="${esc(U3.rm[lang])}">✕</button> <button class="btn" data-clm="${k}">✉</button></td></tr>`}).join("")}
+const recK=(K,id)=>K==="aj"?(S[id]=S[id]||{}):B[+id.slice(6)];
+function subRoot(P,K){const f=sel=>[...P.querySelectorAll(sel)].filter(e=>{const tr=e.closest("tr");return tr&&tr.dataset.k===K});return{querySelectorAll:f,querySelector:sel=>f(sel)[0]||null}}
+function schoolEdit(K,id,done){const r=K==="aj"?(PLAN.find(p=>p.id===id)||{}):(B[+id.slice(6)]||{}),g=f=>esc(r[f]||""),o=document.createElement("div");o.className="noprint";o.style.cssText="position:fixed;inset:0;background:#0007;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px";
+ const F=[["name",U3.fname[lang],"name"],[K==="aj"?"address":"addr",U3.faddr[lang],K==="aj"?"address":"addr"],["phone",U3.fphone[lang],"phone"],["email","Email","email"],["contact",U3.fcontact[lang],"contact"]];
+ o.innerHTML=`<div style="background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:0 10px 40px #0006;border-top:6px solid #b8923a;max-height:92vh;overflow:auto"><div style="font-size:17px;font-weight:700;margin-bottom:8px">${esc(U3.editb[lang])}</div>${F.map(([f,l])=>`<div class="fld" style="margin-top:8px"><label>${esc(l)}</label><input data-sef="${f}" value="${g(f)}"></div>`).join("")}<div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end"><button class="btn" id="se-c">${esc(U3.vlcancel[lang])}</button><button class="btn" id="se-ok" style="background:#1d2f52;color:#fff;border-color:#1d2f52">${esc(U3.vlsave[lang])}</button></div></div>`;
+ document.body.appendChild(o);$("se-c").onclick=()=>o.remove();
+ $("se-ok").onclick=()=>{const v={};o.querySelectorAll("[data-sef]").forEach(e=>v[e.dataset.sef]=e.value.trim());if(!v.name)return;
+  if(K==="aj")editPlan(id,v);else{Object.assign(B[+id.slice(6)],v);saveB()}o.remove();done()}}
+function wireCL(){const P=$("cl-main");wireCalls(P,()=>{$("cl-body").innerHTML=clBody();wireCL()});
+ P.querySelectorAll("[data-ck]").forEach(el=>el.onchange=()=>{const[K,id,f]=el.dataset.ck.split("|"),r=recK(K,id);if(!r)return;if(el.value===""&&f==="status")delete r.status;else r[f]=el.value;K==="aj"?save():saveB();if(["status","date","time"].includes(f))renderCL()});
+ P.querySelectorAll("[data-ckm]").forEach(el=>el.onchange=()=>{const[K,id]=el.dataset.ckm.split("|");if(K==="aj")editPlan(id,{map:el.value});else{B[+id.slice(6)].map=el.value;saveB()}renderCL()});
+ wireConf(subRoot(P,"aj"),"aj",id=>recK("aj",id),renderCL);wireConf(subRoot(P,"bs"),"bs",id=>recK("bs",id),renderCL);
+ P.querySelectorAll("[data-cle]").forEach(b=>b.onclick=()=>{const[K,id]=b.dataset.cle.split("|");schoolEdit(K,id,renderCL)});
+ P.querySelectorAll("[data-clx]").forEach(b=>b.onclick=()=>{const[K,id]=b.dataset.clx.split("|");if(K==="aj")delPlan(id);else delBRow(+id.slice(6));render()});
  P.querySelectorAll("[data-clm]").forEach(b=>b.onclick=()=>{const[K,id]=b.dataset.clm.split("|");openMsg(K,id)})}
 function renderCL(){const P=$("p-cl"),sts=U2.status[lang].split("|");
- const ch=[["*",U3.wfall[lang]],["aj","AJLIB"],["bs","BSSAJ"]];
- P.innerHTML=`<h2 style="margin:6px 0">${esc(U3.clt[lang])}</h2><p class="note">${esc(U3.clnote[lang])}</p><div class="bar noprint" style="gap:6px;flex-wrap:wrap"><input id="cl-q" value="${esc(CLF.q)}" placeholder="${esc(U3.wsrch[lang])}" style="flex:1;min-width:160px">${ch.map(([k,l])=>`<button class="chip${CLF.a===k?" on":""}" data-cla="${k}">${esc(l)}</button>`).join("")}<select id="cl-s"><option value="*">${esc(U3.wfall[lang])}</option>${U2.stkeys.map((k,j)=>`<option value="${k}"${CLF.s===k?" selected":""}>${esc(sts[j])}</option>`).join("")}</select></div><div class="tw"><table class="sched" style="width:100%"><thead><tr><th>#</th><th>★</th><th>${esc(U3.wcol[lang].split("|")[0])}</th><th>📞</th><th>Status</th><th>${esc(U3.cgt[lang])}</th><th class="noprint"></th></tr></thead><tbody id="cl-body">${clBody()}</tbody></table></div>`;
- $("cl-q").oninput=()=>{CLF.q=$("cl-q").value;$("cl-body").innerHTML=clBody();wireCL()};$("cl-s").onchange=()=>{CLF.s=$("cl-s").value;renderCL()};
- P.querySelectorAll("[data-cla]").forEach(b=>b.onclick=()=>{CLF.a=b.dataset.cla;renderCL()});wireCL()}
-
-function vlMap(K,id,name,addr){let u="";if(K==="aj"){const p=PLAN.find(q=>q.id===id)||{};u=mapUrl(p.map||(p.lat!=null?p.lat+","+p.lng:""))}else{const r=B[+id.slice(6)]||{};u=mapUrl(r.map)}return u||gm({name,address:addr})}
-
-
+ if(!$("cl-main")){P.innerHTML='<div id="cl-forms"></div><div id="cl-main"></div>'}
+ renderAddForm();renderBAdd();
+ const M=$("cl-main"),ch=[["*",U3.wfall[lang]],["aj","AJLIB"],["bs","BSSAJ"]],cols=U2.cols[lang].split("|");
+ M.innerHTML=`<h2 style="margin:6px 0">${esc(U3.clt[lang])}</h2><p class="note">${esc(U3.clnote[lang])}</p><div class="bar noprint" style="gap:6px;flex-wrap:wrap"><input id="cl-q" value="${esc(CLF.q)}" placeholder="${esc(U3.wsrch[lang])}" style="flex:1;min-width:160px">${ch.map(([k,l])=>`<button class="chip${CLF.a===k?" on":""}" data-cla="${k}">${esc(l)}</button>`).join("")}<select id="cl-s"><option value="*">${esc(U3.wfall[lang])}</option>${U2.stkeys.map((k,j)=>`<option value="${k}"${CLF.s===k?" selected":""}>${esc(sts[j])}</option>`).join("")}</select><select id="cl-z"><option value="*">${esc(U2.allzones[lang])}</option>${["A","B","C","D","E"].map(z=>`<option value="${z}"${CLF.z===z?" selected":""}>${esc(U2.zones[z][lang])}</option>`).join("")}</select><select id="cl-v"><option value="loc"${CLF.v==="loc"?" selected":""}>${esc(U3.viewloc[lang])}</option><option value="pri"${CLF.v==="pri"?" selected":""}>${esc(U3.viewpri[lang])}</option></select></div><div class="tw"><table class="sched" style="width:100%"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}<th>${esc(U3.cgt[lang])}</th><th class="noprint"></th></tr></thead><tbody id="cl-body">${clBody()}</tbody></table></div>`;
+ $("cl-q").oninput=()=>{CLF.q=$("cl-q").value;$("cl-body").innerHTML=clBody();wireCL()};$("cl-s").onchange=()=>{CLF.s=$("cl-s").value;renderCL()};$("cl-z").onchange=()=>{CLF.z=$("cl-z").value;renderCL()};$("cl-v").onchange=()=>{CLF.v=$("cl-v").value;renderCL()};
+ M.querySelectorAll("[data-cla]").forEach(b=>b.onclick=()=>{CLF.a=b.dataset.cla;renderCL()});wireCL()}
 const CLK="ss_calls_v1";let CLG={};try{CLG=JSON.parse(localStorage.getItem(CLK)||"{}")}catch(e){}
 const saveCLG=()=>{try{localStorage.setItem(CLK,JSON.stringify(CLG))}catch(e){}};
 const nowLocal=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())};
@@ -812,6 +829,7 @@ function visitForm(K,d,i){const edit=K!=null,x=edit?CAL(K)[d][i]:null,o=document
   const keepN=edit?(x.n||""):"";if(edit){CAL(K)[d].splice(i,1)}
   const cal=CAL(K2);(cal[nd]=cal[nd]||[]).push({t:nt,s:id,n:keepN,ok:true});saveCal(K2);
   const r=recOf(K2,id);r.status="booked";r.date=nd;r.time=nt;K2==="aj"?save():saveB();o.remove();renderVL()}}
+function vlMap(K,id,name,addr){let u="";if(K==="aj"){const p=PLAN.find(q=>q.id===id)||{};u=mapUrl(p.map||(p.lat!=null?p.lat+","+p.lng:""))}else{const r=B[+id.slice(6)]||{};u=mapUrl(r.map)}return u||gm({name,address:addr})}
 function renderVL(){const P=$("p-vl"),days=[...DAYS];let n=new Set(),body="";
  days.forEach(d=>{const list=[...(C[d]||[]).map((x,i)=>({...x,K:"aj",i})),...(CB[d]||[]).map((x,i)=>({...x,K:"bs",i}))].filter(x=>x.s).sort((a,b)=>String(a.t||"").localeCompare(String(b.t||"")));if(!list.length)return;
   body+=`<div class="day"><h3>📅 ${esc(dl(d))} <span class="note">(${list.length})</span></h3><div class="tw"><table class="sched" style="width:100%"><thead><tr><th>⏰</th><th>★</th><th>${esc(U3.wcol[lang].split("|")[0])}</th><th>📞</th><th>📍</th><th>${esc(U3.cgt[lang])}</th><th class="noprint"></th></tr></thead><tbody>`+list.map(x=>{const sc=schoolOf(x.K,x.s),tel=String(sc.phone||"").split(",")[0].replace(/[^+\d]/g,""),tier=x.K==="aj"?((D.find(q=>q.id===x.s)||{}).tier||"O"):tierOfName(sc.name);n.add(x.K+x.s);
