@@ -458,7 +458,7 @@ function popup(msg){const o=document.createElement("div");o.className="noprint";
 function nameOf(K,id){return K==="aj"?((PLAN.find(p=>p.id===id)||{}).name||""):((B[+id.slice(6)]||{}).name||"")}
 function schedBlock(K,id,date,time,found){const nm=nrm(nameOf(K,id));
  for(const [K2,cal] of [["aj",C],["bs",CB]]) for(const d of DAYS) for(const x of (cal[d]||[])){
-  if(!x.ok&&!x.t)continue; if(K2===K&&x.s===id)continue;
+  if(!x.ok)continue; if(K2===K&&x.s===id)continue;
   if(nm&&nrm(nameOf(K2,x.s))===nm)return U3.dupsch2[lang].replace("{s}",nameOf(K,id)).replace("{a}",K2==="aj"?"AJLIB":"BSSAJ").replace("{d}",dsh(d)+" "+(x.t||""));
   if(d===date&&x.t===time)return U3.duptime2[lang].replace("{s}",nameOf(K2,x.s)).replace("{d}",dsh(date)+" "+time)}
  return""}
