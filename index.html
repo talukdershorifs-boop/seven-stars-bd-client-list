@@ -666,7 +666,7 @@ function renderReport(){const P=$("p-report"),sts=U2.status[lang].split("|"),ln=
 
 
 /* ===== page setup + export ===== */
-const PGK="ss_page_v1";let PG={size:"B4",ori:"landscape",mar:"8",zoom:"100"};try{Object.assign(PG,JSON.parse(localStorage.getItem(PGK)||"{}"))}catch(e){}
+const PGK="ss_page_v1";let PG={size:"A4",ori:"landscape",mar:"8",zoom:"100"};try{Object.assign(PG,JSON.parse(localStorage.getItem(PGK)||"{}"));if(!localStorage.getItem("ss_pg_a4")){PG.size="A4";localStorage.setItem("ss_pg_a4","1")}}catch(e){}
 function pgApply(){let s=document.getElementById("pgs");if(!s){s=document.createElement("style");s.id="pgs";document.head.appendChild(s)}s.textContent=`@page{size:${PG.size} ${PG.ori};margin:${PG.mar}mm}@media print{body{zoom:${PG.zoom}%}}`;try{localStorage.setItem(PGK,JSON.stringify(PG))}catch(e){}}
 function tabRows(){const pane=document.querySelector(".pane.on");let out=[];if(pane)pane.querySelectorAll("table").forEach(tb=>{const c=tb.cloneNode(true);c.querySelectorAll(".noprint,button,script,style").forEach(x=>x.remove());c.querySelectorAll("input,select,textarea").forEach(x=>{const v=x.tagName==="SELECT"?(x.options[x.selectedIndex]||{}).text:x.value;x.replaceWith(document.createTextNode(v||""))});c.querySelectorAll("tr").forEach(tr=>{const r=[];tr.querySelectorAll("th,td").forEach(td=>{r.push((td.textContent||"").replace(/\s+/g," ").trim())});if(r.some(x=>x))out.push(r)});out.push([])});
  if(!out.filter(r=>r.length).length){out=[["ID","Name","Contact","Phone","Email","Address"]].concat(schoolsAll().map(s=>[s.id,s.name,s.contact||"",s.phone||"",s.email||"",s.addr||""]))}return out}
